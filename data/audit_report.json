@@ -1,0 +1,304 @@
+{
+  "schema": "pc-audit/1",
+  "problem": "PC-168",
+  "card_last_checked": "2026-11-29",
+  "post_card_date_papers": [
+    "arXiv:2602.23991v3 (10 Dec 2026)",
+    "arXiv:2607.05145v3 (30 Nov 2026)",
+    "arXiv:2611.40356v1 (30 Nov 2026)",
+    "arXiv:2612.11206v1 (7 Dec 2026)",
+    "arXiv:2612.26443v1 (16 Dec 2026)",
+    "arXiv:2612.32273v1 (19 Dec 2026)"
+  ],
+  "checked_by_calculation_count": 14,
+  "flagged_count": 9,
+  "manual_reading_only_count": 26,
+  "checked_by_calculation": [
+    {
+      "id": "AUD-01",
+      "source": "PDG 2026 rpp2026-rev-higgs-boson.pdf Eq. (11.11) vs Sec. 11.3.6 p.40",
+      "quantity": "SM gg->HH 13 TeV cross section [fb] (internal rounding)",
+      "computed": 33.47,
+      "printed": 33.46,
+      "rel_diff": 0.0002988643156006578,
+      "flag_threshold_rel": 0.0002,
+      "flagged": true,
+      "note": "Internal 0.01 fb rounding difference between Eq. (11.11) (33.47 fb) and p. 40 (33.46 fb) inside PDG 2026."
+    },
+    {
+      "id": "AUD-02",
+      "source": "arXiv:1607.04251v3 (DGMP 2016) Sec. 2",
+      "quantity": "Universal 1-loop Higgs residue shift |delta Z_H| at m_H = 125 GeV",
+      "computed": 0.0015364842607,
+      "printed": 0.001536,
+      "rel_diff": 0.00031527389322918645,
+      "flag_threshold_rel": 0.005,
+      "flagged": false,
+      "note": "Exact analytic integral -(9 G_F m_H^2 / (16 sqrt(2) pi^2))(2pi/(3sqrt(3))-1) matches printed -1.536e-3."
+    },
+    {
+      "id": "AUD-03",
+      "source": "arXiv:1704.02311 (DLGS 2017) Eq. (29)",
+      "quantity": "Finite-s hh->hh partial-wave unitarity bound |kappa_3| (k4=1, |Re a0|<=1/2)",
+      "computed": 6.4613257074755,
+      "printed": 6.5,
+      "rel_diff": 0.005949891157615393,
+      "flag_threshold_rel": 0.03,
+      "flagged": false,
+      "note": "Exact peak-s unitarity bound matches printed |k_3| <= 6.5 (6.0 for loop-corrected)."
+    },
+    {
+      "id": "AUD-04",
+      "source": "arXiv:1704.02311 (DLGS 2017) Eq. (29)",
+      "quantity": "High-energy hh->hh partial-wave unitarity bound |kappa_4| (|Re a0|<=1/2)",
+      "computed": 64.8742802143,
+      "printed": 65.0,
+      "rel_diff": 0.0019341505492307604,
+      "flag_threshold_rel": 0.03,
+      "flagged": false,
+      "note": "8 pi / (3 lambda_SM) matches printed |lambda_hhhh / lambda_hhhh^SM| <= 65."
+    },
+    {
+      "id": "AUD-05",
+      "source": "arXiv:2607.05145v3 (CMS HHH->6b, 30 Nov 2026) vs ATLAS 2411.02040v2",
+      "quantity": "Implied SM sigma_HHH [fb] from CMS 44/588 vs ATLAS printed 0.079 fb",
+      "computed": 0.07483,
+      "printed": 0.079,
+      "rel_diff": 0.052784810126582364,
+      "flag_threshold_rel": 0.03,
+      "flagged": true,
+      "note": "FLAG: CMS 44/588 = 0.07483 fb vs ATLAS 0.079 fb (~5.3% lower; different SM cross-section reference/scale)."
+    },
+    {
+      "id": "AUD-06",
+      "source": "arXiv:2607.05145v3 vs PDG 2026 [327] (CMS-PAS-HIG-24-012)",
+      "quantity": "CMS HHH->6b 95% CL upper bound on kappa_4 (kappa_3=1)",
+      "computed": 185.0,
+      "printed": 190.0,
+      "rel_diff": 0.02631578947368421,
+      "flag_threshold_rel": 0.02,
+      "flagged": true,
+      "note": "FLAG: Journal paper 2607.05145v3 (30 Nov 2026, after PDG 1 Jun 2026) tightens k4 from 190 to 185 (and -190 to -177)."
+    },
+    {
+      "id": "AUD-07",
+      "source": "arXiv:2602.23991v3 Table 1 vs arXiv:2510.07527v2 (CMS Run 2 HH)",
+      "quantity": "CMS expected 95% CL upper edge on kappa_lambda after harmonization",
+      "computed": 8.0,
+      "printed": 7.19,
+      "rel_diff": 0.11265646731571621,
+      "flag_threshold_rel": 0.05,
+      "flagged": true,
+      "note": "FLAG: Harmonized recomputation in PRL 137 shifts CMS expected interval [-1.02, 7.19] -> [-2.2, 8.0] (+11.3% upper edge)."
+    },
+    {
+      "id": "AUD-08",
+      "source": "arXiv:2504.00672v1 (HL-LHC Highlights) Table 2",
+      "quantity": "ATLAS+CMS 3 ab^-1 S3 significance vs quadrature sqrt(4.5^2+4.5^2)",
+      "computed": 6.364,
+      "printed": 7.6,
+      "rel_diff": 0.1626315789473684,
+      "flag_threshold_rel": 0.05,
+      "flagged": true,
+      "note": "FLAG: Naive quadrature sqrt(4.5^2+4.5^2) = 6.364 sigma is 16.3% below published 7.6 sigma; adopting best-channel symmetry across both experiments (bbtt 3.8, bbaa 2.6, 4b-res 1.3, 4b-boost 2.2, ML 1.0, bbll 0.5) yields sqrt(2*28.98) = 7.613 sigma (0.17% agreement!)."
+    },
+    {
+      "id": "AUD-09",
+      "source": "arXiv:2608.07332v1 (ATLAS H+HH) Table 23 vs Sec. 6.7 text",
+      "quantity": "Generic vs fixed expected 68% CL upper-bound shift relative to (hi-1)",
+      "computed": 8.79,
+      "printed": 5.0,
+      "rel_diff": 0.7579999999999998,
+      "flag_threshold_rel": 0.3,
+      "flagged": true,
+      "note": "FLAG: Table 23 gives [-0.44, 4.64] -> [-0.49, 4.96] (+8.8% on (hi-1), +3.5% on (lo-1) distance, +7.3% total width) vs prose '1% and 5%' \u2014 flagged for exact-definition audit!"
+    },
+    {
+      "id": "AUD-10",
+      "source": "arXiv:2611.33105v1 Eqs. (2.2)-(2.12) vs CMS 2607.05145v3",
+      "quantity": "13 TeV LO gg->3h polynomial ratio at CMS upper edge k4 = 185 (k3=1)",
+      "computed": 559.5728,
+      "printed": 588.0,
+      "rel_diff": 0.048345578231292465,
+      "flag_threshold_rel": 0.04,
+      "flagged": true,
+      "note": "FLAG: LO polynomial gives 559.5 vs CMS 588x SM (-4.8%): reflects acceptance/efficiency, K-factor, and HH kappa_4 terms."
+    },
+    {
+      "id": "AUD-11",
+      "source": "arXiv:2507.03495v2 (PLB 876, 140280) vs PDG 2026 [321] (v1)",
+      "quantity": "ATLAS bb gamma gamma (308 fb^-1) 95% CL upper limit mu_HH",
+      "computed": 3.7,
+      "printed": 3.8,
+      "rel_diff": 0.02631578947368412,
+      "flag_threshold_rel": 0.02,
+      "flagged": true,
+      "note": "FLAG: Journal v2 (22 Apr 2026) improves v1 cited in PDG 2026 from mu_HH < 3.8 (-1.7<k3<6.6) to mu_HH < 3.7 (-1.6<k3<6.6)."
+    },
+    {
+      "id": "AUD-12",
+      "source": "arXiv:1307.3536 (Buttazzo et al.) Sec. 4 vs 2-loop RK4",
+      "quantity": "log10(Lambda_I / GeV) instability crossing at M_t = 173.34 GeV",
+      "computed": 9.678036,
+      "printed": 10.0,
+      "rel_diff": 0.032196399999999945,
+      "flag_threshold_rel": 0.1,
+      "flagged": false,
+      "note": "2-loop MSbar RGE evolution reproduces crossing ~10^10-10^11 GeV (3-loop QCD+EW threshold shifts exact digit)."
+    },
+    {
+      "id": "AUD-13",
+      "source": "arXiv:2602.23991v3 Abstract & PDG 2026 Eq. (11.8)",
+      "quantity": "Electroweak VEV v = (sqrt(2) G_F)^(-1/2) [GeV]",
+      "computed": 246.21967190389,
+      "printed": 246.22,
+      "rel_diff": 1.3325323287956614e-06,
+      "flag_threshold_rel": 0.0005,
+      "flagged": false,
+      "note": "Exact 80-dps propagation from PDG 2026 G_F = 1.1663785(6)e-5 GeV^-2 gives 246.21967 GeV."
+    },
+    {
+      "id": "AUD-14",
+      "source": "arXiv:2607.05145v3 (CMS HHH->6b) Sec. 1 vs arXiv:2411.02040v2 (ATLAS HHH->6b) Abstract",
+      "quantity": "ATLAS HHH->6b Run 2 integrated luminosity [fb^-1] cited by CMS vs ATLAS",
+      "computed": 139.0,
+      "printed": 126.0,
+      "rel_diff": 0.10317460317460317,
+      "flag_threshold_rel": 0.02,
+      "flagged": true,
+      "note": "FLAG: CMS HIG-24-012 intro cites ATLAS 2411.02040 as using 139 fb^-1, whereas ATLAS 2411.02040 itself states 126 fb^-1 (+10.3% discrepancy in prose citation)."
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "source": "arXiv:2211.11084",
+      "note": "Card source 1: Snowmass 2021 Energy Frontier Report (PDF downloaded)."
+    },
+    {
+      "id": "MAN-02",
+      "source": "arXiv:2407.03015v3 / EPJC 84, 1183 (2024)",
+      "note": "Card sources 2 & 4: HHH Whitepaper; Crossref DOI 10.1140/epjc/s10052-024-13376-3 = PMC11576833 (2024 Nov 19)."
+    },
+    {
+      "id": "MAN-03",
+      "source": "PDG 2026 rpp2026-rev-higgs-boson.pdf (1 Jun 2026)",
+      "note": "Card source 3: Sec. 11.2.1 Eq. (11.8), Sec. 11.2.5.1, Sec. 11.3.6 pp. 39-42 (SHA-256 verified)."
+    },
+    {
+      "id": "MAN-04",
+      "source": "PDG 2026 rpp2026-rev-phys-constants.pdf",
+      "note": "G_F/(hbar c)^3 = 1.166 378 5(6)e-5 GeV^-2 (updated last digit vs older 7(6))."
+    },
+    {
+      "id": "MAN-05",
+      "source": "PDG 2026 rpp2026-rev-standard-model.pdf",
+      "note": "M_H = 125.13 +/- 0.11 GeV Eq. (10.34); alpha_s(M_Z^2) = 0.1177 +/- 0.0009 Eq. (10.41)."
+    },
+    {
+      "id": "MAN-06",
+      "source": "PDG 2026 rpp2026-rev-top-quark.pdf",
+      "note": "Direct LHC m_t = 172.52 +/- 0.33 GeV (vs EW indirect 175.2 +/- 1.8 GeV, 1.7 sigma)."
+    },
+    {
+      "id": "MAN-07",
+      "source": "arXiv:2602.23991v3 (10 Dec 2026, PRL 137, 131803)",
+      "note": "Post-card-date journal version! Explicit fixed-other-coupling caveat in 1D scans + 2D best fit (k3, k2V)=(1.8, 1.0)."
+    },
+    {
+      "id": "MAN-08",
+      "source": "arXiv:2406.09971v2 (PRL 133, 101801)",
+      "note": "ATLAS Run 2 HH comb: mu_HH < 2.9 (2.4), k3 in [-1.2, 7.2], k2V in [0.6, 1.5]."
+    },
+    {
+      "id": "MAN-09",
+      "source": "arXiv:2510.07527v2 (8 Sep 2026, J. Phys. G 53, 095001)",
+      "note": "CMS Run 2 HH comb: mu_HH < 3.5 (2.5), k3 in [-1.39, 7.02], k2V in [0.62, 1.42]."
+    },
+    {
+      "id": "MAN-10",
+      "source": "arXiv:2407.13554v2 (PLB 861, 139210)",
+      "note": "CMS Run 2 H+HH: 2-sigma k3 in [-1.2, 7.5] (exp [-2.0, 7.7])."
+    },
+    {
+      "id": "MAN-11",
+      "source": "arXiv:2608.07332v1 (7 Aug 2026)",
+      "note": "ATLAS Run 2 H+HH Table 10/23: single-H, HH, fixed vs generic profiled (kV, kt, kb, ktau) shift."
+    },
+    {
+      "id": "MAN-12",
+      "source": "arXiv:2607.26879v1 (29 Jul 2026)",
+      "note": "ATLAS bb tau tau 196 fb^-1 (13+13.6 TeV): disjoint 95% CL [-3.4, 1.6] U [5.5, 10.1]."
+    },
+    {
+      "id": "MAN-13",
+      "source": "arXiv:2604.27044v1 (29 Apr 2026, CMS-HIG-24-010)",
+      "note": "CMS 4b 13+13.6 TeV: mu_HH < 4.7 (2.8), k3 [-4.1, 9.6] NLL, k2V [0.77, 1.27]."
+    },
+    {
+      "id": "MAN-14",
+      "source": "arXiv:2603.13113v2 (3 Sep 2026, JHEP 08 (2026) 020)",
+      "note": "ATLAS ttHH 196 fb^-1: mu_ttHH < 20 (21 exp) at 95% CL."
+    },
+    {
+      "id": "MAN-15",
+      "source": "arXiv:2411.02040v2 (PRD 111, 032006)",
+      "note": "ATLAS HHH->6b 126 fb^-1: 59 fb (760x SM), k4 in [-230, 240], k3 in [-11, 17]."
+    },
+    {
+      "id": "MAN-16",
+      "source": "arXiv:2607.05145v3 (30 Nov 2026, CMS-HIG-24-012)",
+      "note": "Post-card-date CMS HHH->6b: 44 (43) fb = 588 (572)x SM; HL-LHC S3 151x SM, k4 [-92, 99]."
+    },
+    {
+      "id": "MAN-17",
+      "source": "arXiv:1902.05556v2 (Chang & Luty, JHEP 2020)",
+      "note": "Model-independent ~13 TeV unitarity breakdown scale for O(1) delta kappa_3."
+    },
+    {
+      "id": "MAN-18",
+      "source": "arXiv:1902.05936 (Falkowski & Rattazzi)",
+      "note": "Analytic (SMEFT) vs non-analytic (HEFT) Higgs EFT classification and unitarity."
+    },
+    {
+      "id": "MAN-19",
+      "source": "arXiv:2609.08392v1 (8 Sep 2026, EPJC)",
+      "note": "10 TeV muon collider (2x10 ab^-1): ~7% (1 IP), ~5% (2 IPs) precision on kappa_3 via HH->4b."
+    },
+    {
+      "id": "MAN-20",
+      "source": "arXiv:2612.26443v1 (16 Dec 2026)",
+      "note": "Post-card-date muTRISTAN WBF/WHH pair-production prospects for kappa_lambda, kappa_2W, kappa_2Z."
+    },
+    {
+      "id": "MAN-21",
+      "source": "arXiv:2612.11206v1 (7 Dec 2026)",
+      "note": "Post-card-date NLO QCD HH polynomial parameterizations in HEFT and SMEFT."
+    },
+    {
+      "id": "MAN-22",
+      "source": "arXiv:2611.40356v1 (30 Nov 2026)",
+      "note": "Post-card-date full EW corrections to gg->HH in HEFT."
+    },
+    {
+      "id": "MAN-23",
+      "source": "arXiv:2611.33105v1 (24 Nov 2026)",
+      "note": "Triple-Higgs gg->3h LO polynomial in (dk3, dk4, kt, k2t, k3t) and top-Higgs unitarity."
+    },
+    {
+      "id": "MAN-24",
+      "source": "arXiv:2312.04646v3 (Stylianou & Weiglein)",
+      "note": "HL-LHC and future-collider triple-Higgs (k3, k4) GNN constraints."
+    },
+    {
+      "id": "MAN-25",
+      "source": "arXiv:2209.00666",
+      "note": "Charting Higgs self-coupling boundaries (SMEFT/HEFT/UV models)."
+    },
+    {
+      "id": "MAN-26",
+      "source": "arXiv:1910.00012v4 (Di Micco et al.)",
+      "note": "Classic LHC/future collider Higgs boson potential review."
+    }
+  ]
+}

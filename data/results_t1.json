@@ -1,0 +1,168 @@
+{
+  "theorem": "T1",
+  "title": "SM Higgs potential, self-coupling conventions, SMEFT dim-6/dim-8 mapping, and dim-6 vacuum structure",
+  "sm_potential": {
+    "symbolic": {
+      "mu2_over_lam_v2": "1",
+      "lambda_SM": "m_H**2/(2*v**2)",
+      "V_0_SM": "-m_H**2*v**2/8",
+      "lambda3_SM_lagrangian": "m_H**2/(2*v)",
+      "lambda4_SM_lagrangian": "m_H**2/(8*v**2)",
+      "feynman_hhh_coeff": "3*m_H**2/v",
+      "feynman_hhhh_coeff": "3*m_H**2/v**2",
+      "note_conventions": "L subseteq -lambda3 h^3 - lambda4 h^4 gives lambda3_SM = m_H^2/(2v) = lambda*v, lambda4_SM = m_H^2/(8v^2) = lambda/4; Feynman rules carry -i*3!*lambda3 = -i*3m_H^2/v and -i*4!*lambda4 = -i*3m_H^2/v^2; dimensionless ratio lambda3_SM/v = lambda_SM."
+    },
+    "arb_80dps": {
+      "m_H_GeV": {
+        "mid": "125.13000000000",
+        "rad": "0.110000",
+        "lower": "125.01999999966",
+        "upper": "125.24000000034"
+      },
+      "G_F_GeV2": {
+        "mid": "1.1663785000000e-5",
+        "rad": "6.00000e-12",
+        "lower": "1.1663779000000e-5",
+        "upper": "1.1663791000000e-5"
+      },
+      "v_GeV": {
+        "mid": "246.21967190389",
+        "rad": "6.33312e-5",
+        "lower": "246.21960857269",
+        "upper": "246.21973523510"
+      },
+      "lambda_SM": {
+        "mid": "0.12913602008484",
+        "rad": "0.000227210",
+        "lower": "0.12890881020576",
+        "upper": "0.12936322996393"
+      },
+      "lambda3_SM_GeV": {
+        "mid": "31.795828476548",
+        "rad": "0.0559353",
+        "lower": "31.739893138409",
+        "upper": "31.851763814688"
+      },
+      "lambda4_SM": {
+        "mid": "0.032284005021211",
+        "rad": "5.68025e-5",
+        "lower": "0.032227202551439",
+        "upper": "0.032340807490982"
+      },
+      "feynman_3mH2_over_v_GeV": {
+        "mid": "190.77497085929",
+        "rad": "0.335612",
+        "lower": "190.43935882999",
+        "upper": "191.11058288859"
+      },
+      "feynman_3mH2_over_v2": {
+        "mid": "0.77481612050906",
+        "rad": "0.00136326",
+        "lower": "0.77345286123273",
+        "upper": "0.77617937978539"
+      },
+      "V_EW_GeV4": {
+        "mid": "-118652911.30337",
+        "rad": "2.08765e+5",
+        "lower": "-118861676.31265",
+        "upper": "-118444146.29410"
+      }
+    }
+  },
+  "smeft_mapping": {
+    "pure_dim6_exact": {
+      "kappa3_of_e6": "(5*e6 + 2)/(3*e6 + 2)",
+      "kappa4_of_e6": "(15*e6 + 2)/(3*e6 + 2)",
+      "exact_ratio_dk4_over_dk3": 6,
+      "c5_in_terms_of_dk3": "3*dk*m_H**2/(8*v**3)",
+      "c6_in_terms_of_dk3": "dk*m_H**2/(16*v**4)",
+      "dictionary": {
+        "e6_from_Warsaw_CH": "-2 * C_H * v^4 / (m_H^2 * Lambda^2)",
+        "e6_from_SILH_c6": "+c_6 (for dL = -(c_6 * lam / v^2) (Phi^dag Phi)^3)",
+        "c_kin_from_Warsaw": "(C_Hbox - C_HD/4) * v^2 / Lambda^2"
+      }
+    },
+    "pure_dim8_exact": {
+      "kappa3_of_e8": "(7*e8 + 2)/(3*e8 + 2)",
+      "kappa4_of_e8": "(35*e8 + 2)/(3*e8 + 2)",
+      "kappa3_linear_O_e8": "2*e8 + 1",
+      "kappa4_linear_O_e8": "16*e8 + 1",
+      "exact_ratio_dk4_over_dk3": 8,
+      "jacobian_det_e6_e8_to_dk3_dk4": "4",
+      "breaks_dim6_degeneracy": true
+    },
+    "dim6_with_kinetic_O_Lambda2": {
+      "kappa3_onshell": "3*ck + e6 + 1",
+      "kappa4_canonical": "50*ck/3 + 6*e6 + 1",
+      "kappa4_ck_coeff": "50/3",
+      "kappa3_offshell_hstar_hh": "7*ck/3 + 2*ck*s/(3*m_H**2) + e6 + 1",
+      "caveat_C_HD": "When C_HD != 0, G_F and m_Z also shift v_T -> v and g_{hZZ}; formula holds directly for C_HD = 0 (pure C_H, C_Hbox) with v fixed by G_F.",
+      "heft_note": "In HEFT, kappa_3 and kappa_4 are independent parameters (no dim-6 lock dk4 = 6 dk3)."
+    }
+  },
+  "vacuum_structure_dim6": {
+    "V_phi_over_mH2v2": "phi**2*(dk*phi**4 - 3*dk*phi**2*v**2 + 3*dk*v**4 + 2*phi**2*v**2 - 4*v**4)/(16*v**6)",
+    "eta_of_dk": "dk*m_H**2/(2*v**4)",
+    "V_EW_over_mH2v2": "dk/16 - 1/8",
+    "Vpp_origin_over_mH2": "3*dk/8 - 1/2",
+    "other_stationary_u_phi2_over_v2": "(dk - 4/3)/dk",
+    "V_other_over_mH2v2": "(3*dk - 4)**2*(3*dk + 2)/(432*dk**2)",
+    "Vpp_other_over_mH2": "(4/3 - dk)/dk",
+    "kappa3_bounded_from_below_min": 1.0,
+    "kappa3_EW_eq_origin_V": 3.0,
+    "kappa3_origin_curvature_flip": 2.3333333333333335,
+    "kappa3_other_root_hits_v": "infinity (u_other = 1 - 4/(3*dk) -> 1^- as dk -> +inf)",
+    "samples": {
+      "0.5": {
+        "dk": "-1/2",
+        "V_EW_over_mH2v2": "-5/32",
+        "Vpp_0_over_mH2": "-11/16",
+        "u_other_phi2_over_v2": "11/3",
+        "V_other_over_mH2v2": "121/864"
+      },
+      "1.0": {
+        "dk": "0",
+        "V_EW_over_mH2v2": "-1/8",
+        "Vpp_0_over_mH2": "-1/2",
+        "u_other_phi2_over_v2": "zoo",
+        "V_other_over_mH2v2": null
+      },
+      "1.3333333333333333": {
+        "dk": "1/3",
+        "V_EW_over_mH2v2": "-5/48",
+        "Vpp_0_over_mH2": "-3/8",
+        "u_other_phi2_over_v2": "-3",
+        "V_other_over_mH2v2": null
+      },
+      "1.6666666666666667": {
+        "dk": "2/3",
+        "V_EW_over_mH2v2": "-1/12",
+        "Vpp_0_over_mH2": "-1/4",
+        "u_other_phi2_over_v2": "-1",
+        "V_other_over_mH2v2": null
+      },
+      "2.0": {
+        "dk": "1",
+        "V_EW_over_mH2v2": "-1/16",
+        "Vpp_0_over_mH2": "-1/8",
+        "u_other_phi2_over_v2": "-1/3",
+        "V_other_over_mH2v2": null
+      },
+      "2.3333333333333335": {
+        "dk": "4/3",
+        "V_EW_over_mH2v2": "-1/24",
+        "Vpp_0_over_mH2": "0",
+        "u_other_phi2_over_v2": "0",
+        "V_other_over_mH2v2": null
+      },
+      "3.0": {
+        "dk": "2",
+        "V_EW_over_mH2v2": "0",
+        "Vpp_0_over_mH2": "1/4",
+        "u_other_phi2_over_v2": "1/3",
+        "V_other_over_mH2v2": "1/54"
+      }
+    },
+    "interpretation": "In pure dim-6 SMEFT (V_6 = -mu^2 phi^2/2 + lam phi^4/4 + eta phi^6/8, e8=0): stability at phi->inf requires eta >= 0 (kappa_3 >= 1). At kappa_3 = 1 + dk_degen, V(v) = V(0) = 0; at kappa_3 = 1 + dk_origin_flat, V''(0) changes sign (note that the origin is a local minimum for kappa_3 > 1 + dk_origin_flat, and there is a barrier at u_other = phi_b^2/v^2 in (0, 1) between phi=0 and phi=v). This corrects the naive textbook shorthand 'kappa_3 = 2 flips V''(0)': V''(0) and V(v)=V(0) occur at distinct points!"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "pc-inputs/1",
+  "problem": "PC-168",
+  "provenance": "PDG 2026 (rpp2026-rev-phys-constants.pdf, rpp2026-rev-standard-model.pdf, rpp2026-rev-higgs-boson.pdf, rpp2026-rev-top-quark.pdf, dated 1st June 2026) and Buttazzo et al. arXiv:1307.3536 Eqs. (55)-(60) & Table 2.",
+  "m_H_GeV": {
+    "value": "125.13",
+    "uncertainty": "0.11",
+    "source": "PDG 2026 Sec. 10.4.2 Eq. (10.34), LHC PDG average (rpp2026-rev-standard-model.pdf)"
+  },
+  "G_F_GeV2": {
+    "value": "1.1663785e-5",
+    "uncertainty": "0.0000006e-5",
+    "source": "PDG 2026 Physical Constants table (rpp2026-rev-phys-constants.pdf): 1.166 378 5(6) x 10^-5 GeV^-2"
+  },
+  "m_t_GeV": {
+    "value": "172.52",
+    "uncertainty": "0.33",
+    "source": "PDG 2026 Top Quark review / Sec. 10.4.3 Eq. (10.36), LHC direct combination"
+  },
+  "alpha_s_mZ": {
+    "value": "0.1177",
+    "uncertainty": "0.0009",
+    "source": "PDG 2026 Sec. 10 Eq. (10.41) (PDG 2025 non-EW + FLAG 2024 lattice average)"
+  },
+  "rge_mt_boundary": {
+    "mu0_GeV": "173.34",
+    "M_h_GeV": "125.15",
+    "alpha_3_mZ": "0.1184",
+    "gp_mt": "0.35830",
+    "g_mt": "0.64779",
+    "g3_mt": "1.1666",
+    "yt_mt": "0.93690",
+    "lam_mt": "0.12604",
+    "source": "Buttazzo et al. arXiv:1307.3536 (JHEP 12 (2013) 089) Eqs. (55), (57)-(60) and Table 2 (MSbar at mu = M_t = 173.34 GeV, incl. 3-loop pure QCD in y_t)"
+  }
+}

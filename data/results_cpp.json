@@ -1,0 +1,41 @@
+{
+  "engine": "ISO C++17 long double (zero external deps, 64-pt GL, Jacobi 3x3, RK4)",
+  "t1": {
+    "v_GeV": 246.2196719038921,
+    "lambda_SM": 0.1291360199155596,
+    "lambda3_SM_GeV": 31.79582845458356,
+    "lambda4_SM": 0.0322840049788899,
+    "feynman_3mH2_over_v_GeV": 190.7749707275014,
+    "feynman_3mH2_over_v2": 0.7748161194933576,
+    "dim6_dk4_over_dk3_at_e6_0p2": 6
+  },
+  "t2": {
+    "F_tri_4mH2_re": 0.7732159625338158,
+    "F_tri_4mH2_gl_re": 0.7732159625338158,
+    "F_tri_4mH2_rel_err": 5.608793532573187e-19,
+    "F_tri_36mH2_re": 0.2896295227432962,
+    "F_tri_36mH2_im": 0.7395723720137275
+  },
+  "t3": {
+    "LQT_max_eig_over_lam": 6,
+    "mH_LQT_Re_a0_le_half_GeV": 712.6594539463254,
+    "k4_max_hh_Re_a0_le_half": 64.87407940132253,
+    "tu_integral_x7_rel_err": 4.105954381110429e-19,
+    "peak_x_star": 5.596,
+    "k3_unitarity_bound_k4_1": 6.461325727082364
+  },
+  "t4": {
+    "IB_gl": 0.2091995761561452,
+    "IB_rel_err": 1.943482975216922e-19,
+    "delta_ZH": -0.001539681808754938,
+    "cw_d3_rel": -0.09455612516355964,
+    "rge_2loop_log10_Lambda_I": 9.678036139605564,
+    "rge_2loop_lambda_MPl": -0.01507871286515843
+  },
+  "t5": {
+    "chi2_1dof_68": 1,
+    "chi2_1dof_95": 3.841458820694126,
+    "chi2_2dof_68": 2.295748928898636,
+    "chi2_2dof_95": 5.991464547107982
+  }
+}

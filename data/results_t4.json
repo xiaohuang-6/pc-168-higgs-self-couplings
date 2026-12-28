@@ -1,0 +1,137 @@
+{
+  "theorem": "T4",
+  "title": "Single-Higgs 1-loop delta Z_H sensitivity, Coleman-Weinberg top-loop shift, and 1-/2-loop SM RGE running",
+  "single_higgs_delta_ZH": {
+    "IB_exact": "2*pi/(3*sqrt(3)) - 1",
+    "IB_arb_80dps": {
+      "mid": "0.20919957615615",
+      "rad": "4.39198e-81",
+      "lower": "0.20919957615615",
+      "upper": "0.20919957615615"
+    },
+    "delta_ZH_formula": "-(9 * G_F * m_H^2 / (16 * sqrt(2) * pi^2)) * (2*pi/(3*sqrt(3)) - 1)",
+    "delta_ZH_PDG2026": {
+      "mid": "-0.00153968180939",
+      "rad": "2.70901e-6",
+      "lower": "-0.00154239082223",
+      "upper": "-0.00153697279656"
+    },
+    "delta_ZH_at_mH_125GeV": {
+      "mid": "-0.00153648426070",
+      "rad": "7.94550e-10",
+      "lower": "-0.00153648505525",
+      "upper": "-0.00153648346615"
+    },
+    "universal_rate_shifts_vs_k3": {
+      "-10": {
+        "delta_sigma_over_sigma_universal_only": -0.15242849913000917,
+        "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry."
+      },
+      "-5": {
+        "delta_sigma_over_sigma_universal_only": -0.03695236342545677,
+        "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry."
+      },
+      "-2": {
+        "delta_sigma_over_sigma_universal_only": -0.004619045428182096,
+        "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry."
+      },
+      "0": {
+        "delta_sigma_over_sigma_universal_only": 0.001539681809394032,
+        "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry."
+      },
+      "1": {
+        "delta_sigma_over_sigma_universal_only": -0.0,
+        "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry."
+      },
+      "2": {
+        "delta_sigma_over_sigma_universal_only": -0.004619045428182096,
+        "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry."
+      },
+      "5": {
+        "delta_sigma_over_sigma_universal_only": -0.03695236342545677,
+        "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry."
+      },
+      "10": {
+        "delta_sigma_over_sigma_universal_only": -0.15242849913000917,
+        "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry."
+      },
+      "15": {
+        "delta_sigma_over_sigma_universal_only": -0.3448887253042632,
+        "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry."
+      }
+    },
+    "simultaneous_coupling_caveat": "At k_3 = 5, universal delta Z_H*(k_3^2 - 1) shifts all single-Higgs rates by only -3.70%, comparable to a 1.85% shift in a coupling modifier kappa_i (e.g. kappa_V, kappa_F, kappa_g). Thus 1D single-Higgs k_3 limits that fix all other k_i = 1 are far tighter than profiled multi-coupling fits (matching the #11249 caveat)."
+  },
+  "coleman_weinberg_top_shift": {
+    "delta_lambda3_over_tree_exact": "-m_t**4/(pi**2*m_H**2*v**2)",
+    "delta_lambda4_over_tree_exact": "-4*m_t**4/(pi**2*m_H**2*v**2)",
+    "Q_independence_verified": true,
+    "delta_lambda3_over_tree_arb": {
+      "mid": "-0.0945576945087",
+      "rad": "0.000891925",
+      "lower": "-0.0954496199265",
+      "upper": "-0.0936657690909"
+    },
+    "delta_lambda4_over_tree_arb": {
+      "mid": "-0.378230778035",
+      "rad": "0.00356770",
+      "lower": "-0.381798479706",
+      "upper": "-0.374663076364"
+    },
+    "note": "Pure heavy-top 1-loop zero-momentum Coleman-Weinberg effective potential shift (scale-independent once v and m_H are fixed at zero momentum): -9.46% for lambda_3 and -37.82% (exactly 4x larger) for lambda_4 relative to tree level m_H^2/(2v) and m_H^2/(8v^2). Full on-shell momentum-dependent EW+QCD corrections shift the exact values."
+  },
+  "sm_rge_running": {
+    "boundary_at_mt": {
+      "mu0_GeV": "173.34",
+      "M_h_GeV": "125.15",
+      "alpha_3_mZ": "0.1184",
+      "gp_mt": "0.35830",
+      "g_mt": "0.64779",
+      "g3_mt": "1.1666",
+      "yt_mt": "0.93690",
+      "lam_mt": "0.12604",
+      "source": "Buttazzo et al. arXiv:1307.3536 (JHEP 12 (2013) 089) Eqs. (55), (57)-(60) and Table 2 (MSbar at mu = M_t = 173.34 GeV, incl. 3-loop pure QCD in y_t)"
+    },
+    "one_loop": {
+      "instability_scale": {
+        "log10_mu_GeV": 7.961973,
+        "mu_GeV": "9.1616e+07"
+      },
+      "lambda_min": -0.03408301793436766,
+      "min_scale": {
+        "log10_mu_GeV": 17.612496,
+        "mu_GeV": "4.0973e+17"
+      },
+      "lambda_at_MPl": -0.03370135563301562,
+      "yt_at_MPl": 0.40482580989805983
+    },
+    "two_loop": {
+      "instability_scale": {
+        "log10_mu_GeV": 9.678036,
+        "mu_GeV": "4.7647e+09"
+      },
+      "lambda_min": -0.015453707698756891,
+      "min_scale": {
+        "log10_mu_GeV": 17.444018,
+        "mu_GeV": "2.7798e+17"
+      },
+      "lambda_at_MPl": -0.015078712865158427,
+      "yt_at_MPl": 0.38313807991421167,
+      "g1_at_MPl": 0.615331256118058,
+      "g2_at_MPl": 0.5053928220883593,
+      "g3_at_MPl": 0.48730614113228193,
+      "rk4_1200_vs_2400_max_diff": 8.339558953295676e-14
+    },
+    "sensitivity_yt_pm_0p0058": {
+      "instability_scale_yt_plus": {
+        "log10_mu_GeV": 8.744437,
+        "mu_GeV": "5.5518e+08"
+      },
+      "instability_scale_yt_minus": {
+        "log10_mu_GeV": 11.065123,
+        "mu_GeV": "1.1618e+11"
+      }
+    },
+    "distinction_note": "The SM RG evolution assumes kappa_3 = kappa_4 = 1 at the EW scale and tracks lambda(mu) toward the Planck scale (finding the well-known metastability crossing around 10^10-10^11 GeV at central top mass, sensitive to ~1 GeV shifts in m_t). Modifying (kappa_3, kappa_4) at the EW scale requires higher-dimensional operators (SMEFT/HEFT) and alters EW-scale stability independently of the high-scale SM quartic crossing."
+  }
+}

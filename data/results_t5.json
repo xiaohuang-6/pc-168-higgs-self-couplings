@@ -1,0 +1,160 @@
+{
+  "theorem": "T5",
+  "title": "Statistical thresholds, gg->HHH 13 TeV polynomial & degeneracy valley, HL-LHC quadrature check, and unitarity gap",
+  "chi2_quantiles_arb80": {
+    "cl_1sigma": "0.6826894921370859",
+    "chi2_1dof_68": {
+      "mid": "1.0000000000000",
+      "rad": "0",
+      "lower": "1.0000000000000",
+      "upper": "1.0000000000000"
+    },
+    "chi2_1dof_95": {
+      "mid": "3.8414588206941",
+      "rad": "1.36719e-81",
+      "lower": "3.8414588206941",
+      "upper": "3.8414588206941"
+    },
+    "chi2_2dof_68": {
+      "mid": "2.2957489288986",
+      "rad": "4.86584e-81",
+      "lower": "2.2957489288986",
+      "upper": "2.2957489288986"
+    },
+    "chi2_2dof_95": {
+      "mid": "5.9914645471080",
+      "rad": "9.49158e-81",
+      "lower": "5.9914645471080",
+      "upper": "5.9914645471080"
+    },
+    "ratio_2dof_to_1dof_95": {
+      "mid": "1.55968469969",
+      "rad": "5.13441e-81",
+      "lower": "1.55968469969",
+      "upper": "1.55968469969"
+    }
+  },
+  "hhh_polynomial_analysis": {
+    "LO_poly_checks": {
+      "SM_1_1": 1.004,
+      "CMS_k4_lo_m177": 556.0614,
+      "CMS_k4_hi_185": 559.5728,
+      "CMS_k3_lo_m7p4": 421.3836,
+      "CMS_k3_hi_12p4": 391.824,
+      "ATLAS_k4_lo_m230": 929.4623,
+      "ATLAS_k4_hi_240": 950.0013,
+      "ATLAS_k3_lo_m11": 1408.5392,
+      "ATLAS_k3_hi_17": 1752.4632,
+      "global_min_R": 0.1276,
+      "global_min_k3": 2.1,
+      "global_min_k4": 7.374
+    },
+    "implied_SM_xsec_ATLAS_fb": 0.07763,
+    "implied_SM_xsec_CMS_fb": 0.07483,
+    "effective_K_vs_LO_42ab": {
+      "ATLAS": 1.881,
+      "CMS": 1.7817
+    },
+    "k4_slice_shift_across_HH_allowed_k3": [
+      {
+        "k3": -0.71,
+        "k4_center_min": -8.899,
+        "k4_interval_at_R_588": [
+          -194.08,
+          176.28
+        ]
+      },
+      {
+        "k3": 1.0,
+        "k4_center_min": 3.715,
+        "k4_interval_at_R_588": [
+          -182.13,
+          189.55
+        ]
+      },
+      {
+        "k3": 3.0,
+        "k4_center_min": 7.774,
+        "k4_interval_at_R_588": [
+          -178.12,
+          193.67
+        ]
+      },
+      {
+        "k3": 5.0,
+        "k4_center_min": 0.303,
+        "k4_interval_at_R_588": [
+          -184.86,
+          185.47
+        ]
+      },
+      {
+        "k3": 6.1,
+        "k4_center_min": -8.72,
+        "k4_interval_at_R_588": [
+          -193.07,
+          175.63
+        ]
+      }
+    ],
+    "caveat": "The 13 TeV LO inclusive polynomial omits kinematic acceptance/efficiency variations and the NLO/NNLO K-factor (~1.78-1.88) as well as the kappa_4 1-loop EW effect on HH backgrounds/signals; it nonetheless accurately captures the quadratic (kappa_3, kappa_4) degeneracy valley \u2014 shifting kappa_3 across the ATLAS+CMS HH 95% CL interval [-0.71, 6.1] moves the kappa_4 slice center from +3.715 (at k3=1) through +7.774 (at k3=3) to -8.720 (at k3=6.1), and -8.899 at k3=-0.71."
+  },
+  "hl_lhc_and_combinations": {
+    "hl_lhc_quadrature_check": {
+      "2ab_S2": {
+        "sig_ATLAS": 3.7,
+        "sig_CMS": 3.5,
+        "sig_quadrature": 5.093,
+        "sig_published_comb": 6.0,
+        "sig_rel_diff": -0.1511,
+        "k3_hw_quadrature": 0.37,
+        "k3_hw_published_avg": 0.345
+      },
+      "3ab_S2": {
+        "sig_ATLAS": 4.3,
+        "sig_CMS": 4.2,
+        "sig_quadrature": 6.011,
+        "sig_published_comb": 7.2,
+        "sig_rel_diff": -0.1652,
+        "k3_hw_quadrature": 0.3483,
+        "k3_hw_published_avg": 0.29
+      },
+      "3ab_S3": {
+        "sig_ATLAS": 4.5,
+        "sig_CMS": 4.5,
+        "sig_quadrature": 6.364,
+        "sig_published_comb": 7.6,
+        "sig_rel_diff": -0.1626,
+        "k3_hw_quadrature": 0.299,
+        "k3_hw_published_avg": 0.275
+      },
+      "3ab_S3_adopted_channel_quadrature": 7.613
+    },
+    "atlas_H_plus_HH_fixed_vs_generic": {
+      "obs_best_fit_fixed": 1.3,
+      "obs_best_fit_generic": 0.6,
+      "obs_best_fit_shift": -0.7,
+      "exp_68_fixed": [
+        -0.44,
+        4.64
+      ],
+      "exp_68_generic": [
+        -0.49,
+        4.96
+      ],
+      "lo_loosen_pct_from_SM_1": 3.47,
+      "hi_loosen_pct_from_SM_1": 8.79,
+      "total_68_width_loosen_pct": 7.28,
+      "flag_vs_text_quote": "Text of 2608.07332v1 Sec. 6.7 states expected 68% upper/lower bounds loosen by '1% and 5%', whereas Table 23 gives [-0.44, 4.64] -> [-0.49, 4.96] (dist. from 1: +3.5% lower, +8.8% upper; full width +7.3%) \u2014 flagged for audit!"
+    },
+    "experimental_vs_unitarity_ratio": {
+      "k3_HH_obs_max_abs": 6.1,
+      "k3_unitarity_bound": 6.4613,
+      "k3_obs_below_unitarity": true,
+      "k4_HHH_obs_max_abs": 185,
+      "k4_unitarity_bound": 64.8743,
+      "k4_obs_over_unitarity": 2.852,
+      "k4_HL_LHC_exp_over_unitarity": 1.526
+    }
+  }
+}

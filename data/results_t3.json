@@ -1,0 +1,138 @@
+{
+  "theorem": "T3",
+  "title": "Perturbative partial-wave unitarity bounds on (kappa_3, kappa_4), LQT matrix, finite-s hh->hh bound, and Chang-Luty inelastic scale",
+  "lqt_and_high_energy": {
+    "LQT_matrix_over_lam": [
+      [
+        "4",
+        "sqrt(2)",
+        "sqrt(2)"
+      ],
+      [
+        "sqrt(2)",
+        "3",
+        "1"
+      ],
+      [
+        "sqrt(2)",
+        "1",
+        "3"
+      ]
+    ],
+    "LQT_eigenvalues_over_lam": {
+      "6": 1,
+      "2": 2
+    },
+    "mH_LQT_Re_a0_le_half_GeV": {
+      "mid": "712.659453392",
+      "rad": "0.000185013",
+      "lower": "712.659268379",
+      "upper": "712.659638405"
+    },
+    "mH_LQT_abs_a0_le_1_GeV": {
+      "mid": "1007.85266447",
+      "rad": "0.000260830",
+      "lower": "1007.85240364",
+      "upper": "1007.85292530"
+    },
+    "hh_to_hh_k4_high_energy_Re_a0_le_half": {
+      "mid": "64.8742802143",
+      "rad": "0.114144",
+      "lower": "64.7601361275",
+      "upper": "64.9884243011"
+    },
+    "hh_to_hh_k4_high_energy_abs_a0_le_1": {
+      "mid": "129.748560429",
+      "rad": "0.228288",
+      "lower": "129.520272255",
+      "upper": "129.976848602"
+    },
+    "coupled_channel_uniform_k4_Re_a0_le_half": {
+      "mid": "32.4371401072",
+      "rad": "0.0570720",
+      "lower": "32.3800680637",
+      "upper": "32.4942121506"
+    },
+    "note_smeft_k4_only_range_for_k3": {
+      "lower": {
+        "mid": "-9.97904670238",
+        "rad": "0.0190240",
+        "lower": "-9.99807071689",
+        "upper": "-9.96002268788"
+      },
+      "upper": {
+        "mid": "11.6457133691",
+        "rad": "0.0190240",
+        "lower": "11.6266893545",
+        "upper": "11.6647373836"
+      },
+      "caveat": "Naive substitution k4=6k3-5 into asymptotic hh->hh bound only; actual dim-6 V_6 grows as s/Lambda^2 (see inelastic analysis)."
+    }
+  },
+  "hh_finite_s_unitarity": {
+    "exact_tu_integral_formula": "-4 * ln(s/mH^2 - 3) / (s/mH^2 - 4)",
+    "a0_hh_exact_formula": "-(3 mH^2 / (32 pi v^2)) * beta * [ k4 + 3 k3^2 * (1/(x-1) - 2 ln(x-3)/(x-4)) ], x = s/mH^2",
+    "peak_g_x_star": "5.5960591448241",
+    "peak_sqrt_s_over_mH": "2.3655991090682",
+    "peak_sqrt_s_GeV": "296.0074165177",
+    "peak_g_star": "0.52222780487038",
+    "SM_a0_at_inf": 0.007707238462790532,
+    "SM_a0_at_xstar": 0.007958738483717465,
+    "k3_bound_k4_eq_1_Re_a0_le_half": "6.4613257074755",
+    "k3_bound_k4_eq_1_x_at_bound": "5.5779550791496",
+    "k3_bound_k4_eq_1_arb_at_xstar": {
+      "mid": "6.46138692275",
+      "rad": "0.00563791",
+      "lower": "6.45574901253",
+      "upper": "6.46702483296"
+    },
+    "k3_bound_k4_eq_0_Re_a0_le_half": "6.4349471005773",
+    "k3_bound_dim6_pos_k4_locked": "7.342418401947",
+    "k3_bound_dim6_neg_k4_locked": "-5.2486422002215",
+    "note_k4_1_vs_dim6_asymmetry": "For k4 = 1, a_0(s) depends only on k3^2, giving a symmetric bound |k3| <= k3_max. Enforcing dim-6 SMEFT k4 = 6 k3 - 5 breaks the k3 -> -k3 symmetry because positive k4 cancels part of the negative -5 k3^2 s/t/u pole contribution at moderate s, while negative k4 reinforces it \u2014 producing an asymmetric allowed interval!"
+  },
+  "chang_luty_inelastic": {
+    "dim6_h6_coeff_over_mH2dk_v4": "45",
+    "dim6_h5_coeff_over_mH2dk_v3": "45",
+    "dim6_pi2h4_coeff_over_mH2dk_v4": "9",
+    "O4_3to3_matrix_over_mH2dk_v4": [
+      [
+        "15/2",
+        "9/2"
+      ],
+      [
+        "9/2",
+        "15/2"
+      ]
+    ],
+    "O4_3to3_max_eig_over_mH2dk_v4": "12",
+    "E_max_GeV_at_dk_1": {
+      "hh_to_hhh_2to3": {
+        "mid": "32778.58536",
+        "rad": "57.7322",
+        "lower": "32720.85312",
+        "upper": "32836.31760"
+      },
+      "hhh_to_hhh_3to3_pure_h": {
+        "mid": "15761.54247",
+        "rad": "13.8700",
+        "lower": "15747.67244",
+        "upper": "15775.41249"
+      },
+      "hh_to_hhhh_2to4_pure_h": {
+        "mid": "22290.20432",
+        "rad": "19.6332",
+        "lower": "22270.57108",
+        "upper": "22309.83755"
+      },
+      "O4_singlet_3to3_optimal": {
+        "mid": "12460.59339",
+        "rad": "10.9652",
+        "lower": "12449.62816",
+        "upper": "12471.55862"
+      }
+    },
+    "scaling_law": "E_max(dk) = E_max(1) / |dk|^(1/2) for 3->3 and 2->4, and / |dk| for 2->3",
+    "note_vs_chang_luty_1902_05556": "Matches the order-of-magnitude O(10-13 TeV) model-independent breakdown scale of pure-potential dim-6 EWSB modifications for |delta kappa_3| = O(1) (note exact prefactor depends on the chosen optimal multi-Goldstone inelastic channel, e.g. h^2 -> W_L^4 vs 3 -> 3 singlet, and |T| <= 1 vs 1/2)."
+  }
+}
