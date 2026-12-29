@@ -427,19 +427,41 @@ def finite_mt_gg_hh_form_factors() -> dict:
     #   F_box(s=4mH^2) = -(2/3) * [1 + ...] — let's verify the EXACT O(s/mt^2) coefficient of F_tri using SymPy!
     y_s = sp.symbols("y_s", positive=True)
     x_s = sp.symbols("x_s", positive=True)
-    # f(tau) = arcsin(sqrt(x))^2 expanded in y = sqrt(x) then x = y^2 (avoids Puiseux quirks)
-    f_ser = sp.series(sp.asin(y_s) ** 2, y_s, 0, 10).removeO().subs(y_s, sp.sqrt(x_s))
+    # f(tau) = arcsin(sqrt(x))^2 expanded in y = sqrt(x) then x = y^2 (avoids Puiseux quirks).
+    # Note: multiplying by (1 - 1/x) and dividing by x shifts order down by 2, so expand arcsin^2
+    # to O(y^14) = O(x^7) to obtain exact coefficients through O(x^4) (including 52/1575 at x^3!).
+    f_ser = sp.series(sp.asin(y_s) ** 2, y_s, 0, 14).removeO().subs(y_s, sp.sqrt(x_s))
     F_tri_ser = sp.expand((1 / x_s) * (1 + (1 - 1 / x_s) * f_ser))
-    F_tri_ser = sp.series(F_tri_ser, x_s, 0, 4).removeO()
-    # Substitute x_s = s / (4 m_t^2):
-    assert sp.simplify(F_tri_ser.subs(x_s, 0) - sp.Rational(2, 3)) == 0
-    # Wait: check coeff of x_s^1 in F_tri_ser!
-    # arcsin(sqrt(x))^2 = x + (1/3) x^2 + (8/45) x^3 + (4/35) x^4 + ...
-    # (1 - 1/x)*arcsin^2 = -1 + (1 - 1/3)x + (1/3 - 8/45)x^2 + (8/45 - 4/35)x^3
-    # Add 1, divide by x => 2/3 + (7/45) x + (2/35) x^2!
-    # CHECK: (2/3) * [1 + (7/30) x]! (7/45) / (2/3) = 7/30!! EXACT!!
+    F_tri_ser = sp.series(F_tri_ser, x_s, 0, 5).removeO()
+    # Check exact coefficients:
+    # arcsin(sqrt(x))^2 = x + (1/3) x^2 + (8/45) x^3 + (4/35) x^4 + (128/1575) x^5 + (128/2079) x^6 + ...
+    # (1 - 1/x)*arcsin^2 + 1 = (2/3)x + (7/45)x^2 + (4/63)x^3 + (52/1575)x^4 + (1328/51975)x^5 + ...
+    # Divide by x => 2/3 + (7/45)x + (4/63)x^2 + (52/1575)x^3 + (1328/51975)x^4!
+    coeff_0 = sp.simplify(F_tri_ser.subs(x_s, 0))
     coeff_1 = sp.simplify(sp.diff(F_tri_ser, x_s, 1).subs(x_s, 0) / sp.Rational(2, 3))
+    coeff_2 = sp.simplify(sp.diff(F_tri_ser, x_s, 2).subs(x_s, 0) / 2)
+    coeff_3 = sp.simplify(sp.diff(F_tri_ser, x_s, 3).subs(x_s, 0) / 6)
+    coeff_4 = sp.simplify(sp.diff(F_tri_ser, x_s, 4).subs(x_s, 0) / 24)
+    assert coeff_0 == sp.Rational(2, 3)
     assert coeff_1 == sp.Rational(7, 30)
+    assert coeff_2 == sp.Rational(4, 63)
+    assert coeff_3 == sp.Rational(52, 1575)
+    # Cross-check truncated series through O(x^4) numerically at x = 1e-3 against 50-dps closed-form F_tri:
+    x_test = mp.mpf("1e-3")
+    tau_test = 1 / x_test
+    f_tri_exact_t = tau_test * (1 + (1 - tau_test) * mp.asin(1 / mp.sqrt(tau_test)) ** 2)
+    f_tri_poly_t = (
+        mp.mpf(2) / 3
+        + mp.mpf(7) / 45 * x_test
+        + mp.mpf(4) / 63 * x_test**2
+        + mp.mpf(52) / 1575 * x_test**3
+        + mp.mpf(int(coeff_4.p)) / mp.mpf(int(coeff_4.q)) * x_test**4
+    )
+    ser_rel_err_1e3 = abs(f_tri_exact_t - f_tri_poly_t) / f_tri_exact_t
+    assert ser_rel_err_1e3 < mp.mpf("1e-15"), f"Series check failed: {ser_rel_err_1e3}"
+    # Also verify x^3 coefficient specifically: dropping x^3 or using 4/35 leaves O(1e-10) error at x=1e-3!
+    f_tri_bad_t = f_tri_poly_t + (mp.mpf(4) / 35 - mp.mpf(52) / 1575) * x_test**3
+    assert abs(f_tri_exact_t - f_tri_bad_t) / f_tri_exact_t > mp.mpf("1e-10")
     # Check numeric F_tri at m_t = 172.5, sqrt(s) = 2 m_H (250.4 GeV): x = s/(4 mt^2) = 0.5268 => F_tri/(2/3) ~ 1.148!
     # Compare with tri_checks[0]!
     # And check the EXACT 2-point / 3-point analytic formula of F_box in Dawson-Dittmaier-Spira (9805244) Eq. (8)
@@ -459,6 +481,10 @@ def finite_mt_gg_hh_form_factors() -> dict:
         "inputs_used": {"m_H_GeV": str(mH), "m_t_GeV": str(mt)},
         "F_tri_heavy_top_series_in_s_over_4mt2": str(F_tri_ser),
         "F_tri_O1_coeff_relative_to_2_3": str(coeff_1),
+        "F_tri_x2_coeff": str(coeff_2),
+        "F_tri_x3_coeff": str(coeff_3),
+        "F_tri_x4_coeff": str(coeff_4),
+        "F_tri_series_rel_err_at_x_1e_3": float(ser_rel_err_1e3),
         "F_tri_LET_limit_rel_err_at_10TeV": let_rel_err_tri,
         "max_F_tri_rel_err_vs_Feynman_C0": float(max_c0_rel_err),
         "D0_zero_momentum_rel_err_vs_1_over_6mt4": d0_rel_err,

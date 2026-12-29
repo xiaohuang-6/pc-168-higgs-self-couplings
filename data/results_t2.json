@@ -57,8 +57,12 @@
       "m_H_GeV": "125.13",
       "m_t_GeV": "172.52"
     },
-    "F_tri_heavy_top_series_in_s_over_4mt2": "4*x_s**3/35 + 4*x_s**2/63 + 7*x_s/45 + 2/3",
+    "F_tri_heavy_top_series_in_s_over_4mt2": "1024*x_s**4/51975 + 52*x_s**3/1575 + 4*x_s**2/63 + 7*x_s/45 + 2/3",
     "F_tri_O1_coeff_relative_to_2_3": "7/30",
+    "F_tri_x2_coeff": "4/63",
+    "F_tri_x3_coeff": "52/1575",
+    "F_tri_x4_coeff": "1024/51975",
+    "F_tri_series_rel_err_at_x_1e_3": 1.929120776220833e-17,
     "F_tri_LET_limit_rel_err_at_10TeV": 3.6536541126646344e-05,
     "max_F_tri_rel_err_vs_Feynman_C0": 6.361935517107316e-45,
     "D0_zero_momentum_rel_err_vs_1_over_6mt4": 1.9578609362570624e-19,

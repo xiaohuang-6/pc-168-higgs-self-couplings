@@ -89,6 +89,89 @@
     "k3_bound_k4_eq_0_Re_a0_le_half": "6.4349471005773",
     "k3_bound_dim6_pos_k4_locked": "7.342418401947",
     "k3_bound_dim6_neg_k4_locked": "-5.2486422002215",
+    "exact_2d_U2_vs_DLGS_Eq29": {
+      "envelope_formula": "|k3| <= inf_{x>4} sqrt((k4_max + k4*beta(x)) / (3*beta(x)*h(x))), |k4| <= k4_max",
+      "k4_max": 64.87407940132253,
+      "k3_max_at_k4_eq_pos_k4_max": 7.847034822557554,
+      "x_opt_at_k4_eq_pos_k4_max": 4.96531924186551,
+      "pct_wider_than_Eq29_at_pos_k4_max": 21.45,
+      "k3_max_at_k4_eq_neg30": 5.505480777215727,
+      "k3_max_limit_at_k4_eq_neg_k4_max": 0.0,
+      "max_abs_a0_at_Eq29_corner_k4_neg30": 0.63517,
+      "max_abs_a0_at_Eq29_corner_k4_neg60": 0.78167,
+      "area_DLGS_Eq29_rect": 1676.69,
+      "area_exact_U2": 1607.56,
+      "area_ratio_U2_over_rect": 0.9588,
+      "samples": [
+        {
+          "k4": -64.8741,
+          "k3_max_exact": 0.0,
+          "x_opt": null,
+          "sqrt_s_opt_GeV": null
+        },
+        {
+          "k4": -60.0,
+          "k3_max_exact": 3.7102393029330925,
+          "x_opt": 16.849382317203595,
+          "sqrt_s_opt_GeV": 513.6336129832007
+        },
+        {
+          "k4": -45.0,
+          "k3_max_exact": 4.852039539012216,
+          "x_opt": 8.03958826072283,
+          "sqrt_s_opt_GeV": 354.7957004549369
+        },
+        {
+          "k4": -30.0,
+          "k3_max_exact": 5.505480777215727,
+          "x_opt": 6.569823820974068,
+          "sqrt_s_opt_GeV": 320.729056224914
+        },
+        {
+          "k4": -10.0,
+          "k3_max_exact": 6.15815922348948,
+          "x_opt": 5.810141036106245,
+          "sqrt_s_opt_GeV": 301.61628182877837
+        },
+        {
+          "k4": 0.0,
+          "k3_max_exact": 6.4349471005773085,
+          "x_opt": 5.596059144824088,
+          "sqrt_s_opt_GeV": 296.0074165176993
+        },
+        {
+          "k4": 1.0,
+          "k3_max_exact": 6.461325707475471,
+          "x_opt": 5.577955079149617,
+          "sqrt_s_opt_GeV": 295.5282150983658
+        },
+        {
+          "k4": 10.0,
+          "k3_max_exact": 6.689749592509104,
+          "x_opt": 5.43508046675761,
+          "sqrt_s_opt_GeV": 291.71881026275486
+        },
+        {
+          "k4": 32.437,
+          "k3_max_exact": 7.20302135966507,
+          "x_opt": 5.185442062559604,
+          "sqrt_s_opt_GeV": 284.9406021059439
+        },
+        {
+          "k4": 50.0,
+          "k3_max_exact": 7.563306105751086,
+          "x_opt": 5.052462692656151,
+          "sqrt_s_opt_GeV": 281.26325745977414
+        },
+        {
+          "k4": 64.8741,
+          "k3_max_exact": 7.847034822557554,
+          "x_opt": 4.96531924186551,
+          "sqrt_s_opt_GeV": 278.82713272456897
+        }
+      ],
+      "note": "Refutes the informal claim after arXiv:1704.02311 Eq. (29) that |k3|<=6.5 and |k4|<=65 hold independently when both vary simultaneously: k3_max(k4) increases strictly from 0 (at k4=-k4_max) through 6.4613 (at k4=1) to 7.8470 (at k4=+k4_max, +21.4%), while DLGS corners (6.461, -30) and (6.461, -60) violate |Re a0|<=1/2 (max |a0| = 0.635 and 0.782)."
+    },
     "note_k4_1_vs_dim6_asymmetry": "For k4 = 1, a_0(s) depends only on k3^2, giving a symmetric bound |k3| <= k3_max. Enforcing dim-6 SMEFT k4 = 6 k3 - 5 breaks the k3 -> -k3 symmetry because positive k4 cancels part of the negative -5 k3^2 s/t/u pole contribution at moderate s, while negative k4 reinforces it \u2014 producing an asymmetric allowed interval!"
   },
   "chang_luty_inelastic": {
@@ -106,6 +189,139 @@
       ]
     ],
     "O4_3to3_max_eig_over_mH2dk_v4": "12",
+    "pure_goldstone_3G_to_3G_check": {
+      "dim": 10,
+      "eigenvals": {
+        "21/2": 3,
+        "3": 7
+      },
+      "E_max_GeV_at_dk_1_PDG2026": {
+        "mid": "13320.93468",
+        "rad": "11.7223",
+        "lower": "13309.21236",
+        "upper": "13332.65700"
+      },
+      "E_max_GeV_at_dk_1_mH125_v246": {
+        "mid": "13310.98958",
+        "rad": "9.72820e-77",
+        "lower": "13310.98958",
+        "upper": "13310.98958"
+      },
+      "matches_CL_Eq2_20_13p4_TeV": true
+    },
+    "full_O4_20state_3to3": {
+      "dim": 20,
+      "eigenvals": {
+        "12": 4,
+        "3": 16
+      },
+      "tightening_factor_vs_3G_energy": 0.9354157936759293,
+      "tightening_pct_vs_3G_energy": -6.46
+    },
+    "full_O4_10x35_2to4": {
+      "shape": [
+        10,
+        35
+      ],
+      "max_sv_sq": "216",
+      "E_max_GeV_at_dk_1": {
+        "mid": "14818.22633",
+        "rad": "13.0399",
+        "lower": "14805.18640",
+        "upper": "14831.26625"
+      }
+    },
+    "smeft_V6_plus_V8_exact": {
+      "e6_tilde_exact_all_orders": "4*dk3 - dk4/2",
+      "e8_tilde_exact_all_orders": "dk4/4 - 3*dk3/2",
+      "O4_35state_4to4_eigenvals": {
+        "120": 1,
+        "60": 9,
+        "12": 25
+      },
+      "O4_35state_4to4_max_eig": "120",
+      "single_ZL4_to_ZL4_coeff": "105/2",
+      "E_44_ZL4_CL_at_unit_d3_minus_d4_6_GeV": {
+        "mid": "6071.641350",
+        "rad": "2.67249",
+        "lower": "6068.968864",
+        "upper": "6074.313835"
+      },
+      "E_44_O4_at_unit_d3_minus_d4_6_GeV": {
+        "mid": "4937.994755",
+        "rad": "2.17350",
+        "lower": "4935.821251",
+        "upper": "4940.168259"
+      },
+      "benchmarks": {
+        "CL_pure_dim6_d3_1": {
+          "dk3": 1.0,
+          "dk4": 6.0,
+          "e6_tilde": 1.0,
+          "e8_tilde": 0.0,
+          "max_abs_eig_O4_3to3": 12.0,
+          "E_max_3to3_GeV": 12460.6,
+          "E_max_4to4_GeV": null,
+          "E_max_3G_only_GeV": 13320.9,
+          "E_max_combined_GeV": 12460.6
+        },
+        "CL_mismatch_d3_1_d4_0": {
+          "dk3": 1.0,
+          "dk4": 0.0,
+          "e6_tilde": 4.0,
+          "e8_tilde": -1.5,
+          "max_abs_eig_O4_3to3": 149.3973,
+          "E_max_3to3_GeV": 3531.5,
+          "E_max_4to4_GeV": 4938.0,
+          "E_max_3G_only_GeV": 13320.9,
+          "E_max_combined_GeV": 3531.5
+        },
+        "Run2_HH_k3_6p1_k4_1": {
+          "dk3": 5.1,
+          "dk4": 0.0,
+          "e6_tilde": 20.4,
+          "e8_tilde": -7.65,
+          "max_abs_eig_O4_3to3": 761.9263,
+          "E_max_3to3_GeV": 1563.8,
+          "E_max_4to4_GeV": 3285.9,
+          "E_max_3G_only_GeV": 5898.6,
+          "E_max_combined_GeV": 1563.8
+        },
+        "Run2_HH_k3_6p1_dim6": {
+          "dk3": 5.1,
+          "dk4": 30.6,
+          "e6_tilde": 5.1,
+          "e8_tilde": 0.0,
+          "max_abs_eig_O4_3to3": 61.2,
+          "E_max_3to3_GeV": 5517.6,
+          "E_max_4to4_GeV": null,
+          "E_max_3G_only_GeV": 5898.6,
+          "E_max_combined_GeV": 5517.6
+        },
+        "CMS_HHH_k3_1_k4_185": {
+          "dk3": 0.0,
+          "dk4": 184.0,
+          "e6_tilde": -92.0,
+          "e8_tilde": 46.0,
+          "max_abs_eig_O4_3to3": 4915.6289,
+          "E_max_3to3_GeV": 615.7,
+          "E_max_4to4_GeV": 2098.4,
+          "E_max_3G_only_GeV": null,
+          "E_max_combined_GeV": 615.7
+        },
+        "HL_LHC_S3_k3_1_k4_99": {
+          "dk3": 0.0,
+          "dk4": 98.0,
+          "e6_tilde": -49.0,
+          "e8_tilde": 24.5,
+          "max_abs_eig_O4_3to3": 2618.1067,
+          "E_max_3to3_GeV": 843.6,
+          "E_max_4to4_GeV": 2456.3,
+          "E_max_3G_only_GeV": null,
+          "E_max_combined_GeV": 843.6
+        }
+      }
+    },
     "E_max_GeV_at_dk_1": {
       "hh_to_hhh_2to3": {
         "mid": "32778.58536",
@@ -133,6 +349,6 @@
       }
     },
     "scaling_law": "E_max(dk) = E_max(1) / |dk|^(1/2) for 3->3 and 2->4, and / |dk| for 2->3",
-    "note_vs_chang_luty_1902_05556": "Matches the order-of-magnitude O(10-13 TeV) model-independent breakdown scale of pure-potential dim-6 EWSB modifications for |delta kappa_3| = O(1) (note exact prefactor depends on the chosen optimal multi-Goldstone inelastic channel, e.g. h^2 -> W_L^4 vs 3 -> 3 singlet, and |T| <= 1 vs 1/2)."
+    "note_vs_chang_luty_1902_05556": "Completing Chang & Luty's pure-Goldstone 10-state 3G->3G (I=1, eig=21/2, 13.32 TeV with PDG 2026 inputs; 13.4 TeV in arXiv:1902.05556v2 Eq. 2.20) to the full 20-state O(4) (h, pi_1, pi_2, pi_3) multiplet raises the max eigenvalue from 21/2 to 12 (mult 4), tightening E_max by sqrt(7/8) (-6.46%) to 12.461 +/- 0.011 TeV / |dk3|^(1/2). Extending to exact all-orders V6+V8 (including the v^2 piece of V8 in 3->3 and the 35-state O(4) 4->4 matrix) bounds CMS Run 2 HHH (k3=1, k4=185) and HL-LHC S3 (k4=99) at ~TeV new-physics scales even though pure-Goldstone pi^6 vanishes identically at dk3=0."
   }
 }

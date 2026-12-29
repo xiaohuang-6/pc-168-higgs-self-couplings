@@ -37,7 +37,7 @@ static void gauss_legendre(int n, std::vector<ld>& x, std::vector<ld>& w) {
             pp = static_cast<ld>(n) * (z * p1 - p2) / (z * z - 1.0L);
             ld dz = p1 / pp;
             z -= dz;
-            if (std::fabsl(dz) < 1e-18L) break;
+            if (std::fabs(dz) < 1e-18L) break;
         }
         x[i] = -z;
         x[n - 1 - i] = z;
@@ -70,17 +70,17 @@ static std::vector<ld> jacobi_eigs_3x3(ld a[3][3]) {
             m[i][j] = a[i][j];
     for (int sweep = 0; sweep < 60; ++sweep) {
         int p = 0, q = 1;
-        ld max_off = std::fabsl(m[0][1]);
-        if (std::fabsl(m[0][2]) > max_off) { p = 0; q = 2; max_off = std::fabsl(m[0][2]); }
-        if (std::fabsl(m[1][2]) > max_off) { p = 1; q = 2; max_off = std::fabsl(m[1][2]); }
+        ld max_off = std::fabs(m[0][1]);
+        if (std::fabs(m[0][2]) > max_off) { p = 0; q = 2; max_off = std::fabs(m[0][2]); }
+        if (std::fabs(m[1][2]) > max_off) { p = 1; q = 2; max_off = std::fabs(m[1][2]); }
         if (max_off < 1e-18L) break;
         ld diff = m[q][q] - m[p][p];
         ld t;
-        if (std::fabsl(m[p][q]) < std::fabsl(diff) * 1e-36L) {
+        if (std::fabs(m[p][q]) < std::fabs(diff) * 1e-36L) {
             t = m[p][q] / diff;
         } else {
             ld phi = diff / (2.0L * m[p][q]);
-            t = 1.0L / (std::fabsl(phi) + std::sqrt(phi * phi + 1.0L));
+            t = 1.0L / (std::fabs(phi) + std::sqrt(phi * phi + 1.0L));
             if (phi < 0.0L) t = -t;
         }
         ld c = 1.0L / std::sqrt(1.0L + t * t);
@@ -188,7 +188,7 @@ static ld F_tri_exact(ld s, ld mt, std::complex<ld>& out_c) {
 
 static ld a0_hh(ld x, ld k3, ld k4, ld pref) {
     ld beta = std::sqrt(1.0L - 4.0L / x);
-    ld tu = (std::fabsl(x - 4.0L) < 1e-15L) ? -2.0L : (-2.0L * std::log(x - 3.0L) / (x - 4.0L));
+    ld tu = (std::fabs(x - 4.0L) < 1e-15L) ? -2.0L : (-2.0L * std::log(x - 3.0L) / (x - 4.0L));
     return -pref * beta * (k4 + 3.0L * k3 * k3 * (1.0L / (x - 1.0L) + tu));
 }
 
@@ -253,11 +253,19 @@ int main(int argc, char** argv) {
     std::complex<ld> ftri_4;
     F_tri_exact(s4, mt, ftri_4);
     const ld ftri_4_gl = (2.0L * mt * mt / s4) * (2.0L + (4.0L * mt * mt - s4) * C0_tri_gl(s4));
-    const ld ftri_rel_err = std::fabsl(ftri_4.real() - ftri_4_gl) / std::fabsl(ftri_4.real());
+    const ld ftri_rel_err = std::fabs(ftri_4.real() - ftri_4_gl) / std::fabs(ftri_4.real());
 
     const ld s36 = 36.0L * mH * mH; // 6 mH (above 2 m_t)
     std::complex<ld> ftri_6;
     F_tri_exact(s36, mt, ftri_6);
+
+    // Cross-check F_tri small-x expansion through O(x^3) (52/1575 at x^3) at x = 1e-3
+    const ld x_s = 1e-3L;
+    const ld tau_s = 1.0L / x_s;
+    const ld a_s = std::asin(1.0L / std::sqrt(tau_s));
+    const ld ftri_sx_exact = tau_s * (1.0L + (1.0L - tau_s) * a_s * a_s);
+    const ld ftri_sx_poly = (2.0L / 3.0L) + (7.0L / 45.0L) * x_s + (4.0L / 63.0L) * x_s * x_s + (52.0L / 1575.0L) * x_s * x_s * x_s;
+    const ld ftri_sx_rel_err = std::fabs(ftri_sx_exact - ftri_sx_poly) / ftri_sx_exact;
 
     // --- T3: LQT 3x3 eigenvalues, peak finite-s hh->hh bound via 64-pt GL ---
     ld lqt[3][3] = {
@@ -281,7 +289,7 @@ int main(int argc, char** argv) {
         gl_tu += gw[i] * (1.0L / (t_m - 1.0L) + 1.0L / (u_m - 1.0L));
     }
     const ld ana_tu = -4.0L * std::log(x_chk - 3.0L) / (x_chk - 4.0L);
-    const ld tu_rel_err = std::fabsl(gl_tu - ana_tu) / std::fabsl(ana_tu);
+    const ld tu_rel_err = std::fabs(gl_tu - ana_tu) / std::fabs(ana_tu);
 
     // Peak x_star of g(x) = beta*(2*ln(x-3)/(x-4) - 1/(x-1)) and |k3| bound at k4=1
     auto g_fn = [](ld x) -> ld {
@@ -294,10 +302,10 @@ int main(int argc, char** argv) {
         if (gv > best_g) { best_g = gv; best_x = x; }
     }
     auto max_a0_k4_1 = [&](ld k3) -> ld {
-        ld bv = std::fabsl(a0_hh(best_x, k3, 1.0L, pref));
+        ld bv = std::fabs(a0_hh(best_x, k3, 1.0L, pref));
         for (int k = 1; k < 2000; ++k) {
             ld x = 4.0L + std::pow(10.0L, -2.0L + static_cast<ld>(k) * 0.002L);
-            ld val = std::fabsl(a0_hh(x, k3, 1.0L, pref));
+            ld val = std::fabs(a0_hh(x, k3, 1.0L, pref));
             if (val > bv) bv = val;
         }
         return bv;
@@ -309,6 +317,31 @@ int main(int argc, char** argv) {
     }
     const ld k3_unitarity_bound = 0.5L * (lo_k + hi_k);
 
+    // Independent check of 2D U_2 boundary |k3|_max(k4) at k4 = +k4_max_half and k4 = -30
+    auto k3_max_u2 = [&](ld k4_val) -> ld {
+        auto rhs = [&](ld x) -> ld {
+            ld b = std::sqrt(1.0L - 4.0L / x);
+            ld h = 2.0L * std::log(x - 3.0L) / (x - 4.0L) - 1.0L / (x - 1.0L);
+            return (k4_max_half + k4_val * b) / (3.0L * b * h);
+        };
+        ld best_u = -1.0L, best_r = rhs(4.0L + std::exp(-1.0L));
+        for (int i = 0; i < 400; ++i) {
+            ld u = -9.0L + static_cast<ld>(i) * 16.0L / 399.0L;
+            ld r = rhs(4.0L + std::exp(u));
+            if (r < best_r) { best_r = r; best_u = u; }
+        }
+        ld phi_g = 0.5L * (std::sqrt(5.0L) - 1.0L);
+        ld a_u = best_u - 0.5L, b_u = best_u + 0.5L;
+        for (int iter = 0; iter < 80; ++iter) {
+            ld c1 = b_u - phi_g * (b_u - a_u);
+            ld c2 = a_u + phi_g * (b_u - a_u);
+            if (rhs(4.0L + std::exp(c1)) < rhs(4.0L + std::exp(c2))) b_u = c2; else a_u = c1;
+        }
+        return std::sqrt(rhs(4.0L + std::exp(0.5L * (a_u + b_u))));
+    };
+    const ld u2_k3_at_pos_k4max = k3_max_u2(k4_max_half);
+    const ld u2_k3_at_neg30 = k3_max_u2(-30.0L);
+
     // --- T4: 64-pt GL check of I_B and delta_Z_H, Coleman-Weinberg, 2-loop RGE RK4 ---
     ld IB_gl = 0.0L;
     for (int i = 0; i < 64; ++i) {
@@ -317,6 +350,10 @@ int main(int argc, char** argv) {
     }
     const ld IB_ana = 2.0L * PI / (3.0L * std::sqrt(3.0L)) - 1.0L;
     const ld dZH = -(9.0L * GF * mH * mH / (16.0L * std::sqrt(2.0L) * PI * PI)) * IB_gl;
+    const ld dZH_125 = -(9.0L * GF * 125.0L * 125.0L / (16.0L * std::sqrt(2.0L) * PI * PI)) * IB_gl;
+    const ld ZH_125_k5 = 1.0L / (1.0L - 25.0L * dZH_125);
+    const ld dgmp_ttH_k5_pct = (ZH_125_k5 - (1.0L + dZH_125) + (ZH_125_k5 * 5.0L - 1.0L) * 0.0351L) * 100.0L;
+    const ld dgmp_ZH_k5_pct = (ZH_125_k5 - (1.0L + dZH_125) + (ZH_125_k5 * 5.0L - 1.0L) * 0.0119L) * 100.0L;
     const ld cw_d3 = -std::pow(mt, 4) / (PI * PI * mH * mH * v * v);
 
     // 2-loop RGE integration from mu0 to M_Pl = 1.22089e19 GeV
@@ -376,7 +413,8 @@ int main(int argc, char** argv) {
     out << "    \"F_tri_4mH2_gl_re\": " << ftri_4_gl << ",\n";
     out << "    \"F_tri_4mH2_rel_err\": " << ftri_rel_err << ",\n";
     out << "    \"F_tri_36mH2_re\": " << ftri_6.real() << ",\n";
-    out << "    \"F_tri_36mH2_im\": " << ftri_6.imag() << "\n";
+    out << "    \"F_tri_36mH2_im\": " << ftri_6.imag() << ",\n";
+    out << "    \"F_tri_series_x3_1e3_rel_err\": " << ftri_sx_rel_err << "\n";
     out << "  },\n";
     out << "  \"t3\": {\n";
     out << "    \"LQT_max_eig_over_lam\": " << max_eig << ",\n";
@@ -384,12 +422,16 @@ int main(int argc, char** argv) {
     out << "    \"k4_max_hh_Re_a0_le_half\": " << k4_max_half << ",\n";
     out << "    \"tu_integral_x7_rel_err\": " << tu_rel_err << ",\n";
     out << "    \"peak_x_star\": " << best_x << ",\n";
-    out << "    \"k3_unitarity_bound_k4_1\": " << k3_unitarity_bound << "\n";
+    out << "    \"k3_unitarity_bound_k4_1\": " << k3_unitarity_bound << ",\n";
+    out << "    \"u2_k3_max_at_pos_k4max\": " << u2_k3_at_pos_k4max << ",\n";
+    out << "    \"u2_k3_max_at_neg30\": " << u2_k3_at_neg30 << "\n";
     out << "  },\n";
     out << "  \"t4\": {\n";
     out << "    \"IB_gl\": " << IB_gl << ",\n";
-    out << "    \"IB_rel_err\": " << std::fabsl(IB_gl - IB_ana) / IB_ana << ",\n";
+    out << "    \"IB_rel_err\": " << std::fabs(IB_gl - IB_ana) / IB_ana << ",\n";
     out << "    \"delta_ZH\": " << dZH << ",\n";
+    out << "    \"dgmp_ttH_k5_eq26_pct\": " << dgmp_ttH_k5_pct << ",\n";
+    out << "    \"dgmp_ZH_k5_eq26_pct\": " << dgmp_ZH_k5_pct << ",\n";
     out << "    \"cw_d3_rel\": " << cw_d3 << ",\n";
     out << "    \"rge_2loop_log10_Lambda_I\": " << log10_I << ",\n";
     out << "    \"rge_2loop_lambda_MPl\": " << y.lam << "\n";

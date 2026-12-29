@@ -4,7 +4,7 @@
 
 Supports:
   - default: validate committed data/*.json, re-verify ISO C++17 crosscheck binary
-    (compiled with -std=c++17 -O2 -Wall -Wextra -Werror), run 26 adversarial
+    (compiled with -std=c++17 -O2 -Wall -Wextra -Werror), run 30 adversarial
     tamper tests (math/physics + audit + manifest SHA-256), check PYC_COUNT=0,
     and verify manifest.json SHA-256 digests.
   - --recompute: rerun T1-T5, audit_literature.py, and C++17 crosscheck.cpp
@@ -77,6 +77,9 @@ def validate_data(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc
     assert d2["let_gg_hh_and_hhh"]["gg_HHH_LET"]["poly_k4_degree"] == 2
     assert d2["vbf_wl_wl_hh"]["exact_bias_factor_if_kV_fixed"] == 2
     assert d2["finite_mt_form_factors"]["F_tri_O1_coeff_relative_to_2_3"] == "7/30"
+    assert d2["finite_mt_form_factors"]["F_tri_x2_coeff"] == "4/63"
+    assert d2["finite_mt_form_factors"]["F_tri_x3_coeff"] == "52/1575"
+    assert d2["finite_mt_form_factors"]["F_tri_series_rel_err_at_x_1e_3"] < 1e-15
     assert d2["finite_mt_form_factors"]["max_F_tri_rel_err_vs_Feynman_C0"] < 1e-10
     assert d2["finite_mt_form_factors"]["F_tri_LET_limit_rel_err_at_10TeV"] < 1e-4
     assert d2["finite_mt_form_factors"]["D0_zero_momentum_rel_err_vs_1_over_6mt4"] < 1e-10
@@ -91,10 +94,26 @@ def validate_data(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc
     assert 6.0 < k3_max < 7.0
     e_o4 = float(d3["chang_luty_inelastic"]["E_max_GeV_at_dk_1"]["O4_singlet_3to3_optimal"]["mid"])
     assert 5000.0 < e_o4 < 30000.0
+    u2 = d3["hh_finite_s_unitarity"]["exact_2d_U2_vs_DLGS_Eq29"]
+    assert u2["k3_max_at_k4_eq_pos_k4_max"] > 7.5
+    assert u2["k3_max_at_k4_eq_neg30"] < 6.0
+    assert u2["max_abs_a0_at_Eq29_corner_k4_neg30"] > 0.5
+    assert d3["chang_luty_inelastic"]["pure_goldstone_3G_to_3G_check"]["eigenvals"] == {"21/2": 3, "3": 7}
+    assert d3["chang_luty_inelastic"]["full_O4_20state_3to3"]["eigenvals"] == {"12": 4, "3": 16}
+    e_24_o4 = float(d3["chang_luty_inelastic"]["full_O4_10x35_2to4"]["E_max_GeV_at_dk_1"]["mid"])
+    assert 10000.0 < e_24_o4 < 30000.0
+    assert u2["samples"][0]["k3_max_exact"] == 0.0
+    assert d3["chang_luty_inelastic"]["smeft_V6_plus_V8_exact"]["benchmarks"]["Run2_HH_k3_6p1_dim6"]["E_max_4to4_GeV"] is None
+    assert d3["chang_luty_inelastic"]["smeft_V6_plus_V8_exact"]["benchmarks"]["CMS_HHH_k3_1_k4_185"]["E_max_combined_GeV"] < 4000.0
 
     # --- T4 ---
     dZH_125 = float(d4["single_higgs_delta_ZH"]["delta_ZH_at_mH_125GeV"]["mid"])
     assert -0.00155 < dZH_125 < -0.00152
+    p13_k5 = d4["single_higgs_delta_ZH"]["process_dependent_shifts_k3_eq_5"]["prod_13TeV_mH_125GeV"]
+    assert 9.0 < p13_k5["ttH"]["delta_sigma_eq26_pct"] < 11.0
+    assert 0.5 < p13_k5["ZH"]["delta_sigma_eq26_pct"] < 1.5
+    assert p13_k5["ggF"]["delta_sigma_eq26_pct"] < 0.0
+    assert p13_k5["VBF"]["delta_sigma_eq26_pct"] < 0.0
     assert d4["coleman_weinberg_top_shift"]["Q_independence_verified"] is True
     cw_d3 = float(d4["coleman_weinberg_top_shift"]["delta_lambda3_over_tree_arb"]["mid"])
     assert -0.15 < cw_d3 < -0.05
@@ -148,12 +167,17 @@ def validate_data(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc
     assert dc["t2"]["F_tri_4mH2_rel_err"] < 1e-12
     assert abs(f6_py_re - dc["t2"]["F_tri_36mH2_re"]) / abs(f6_py_re) < 1e-12
     assert abs(f6_py_im - dc["t2"]["F_tri_36mH2_im"]) / abs(f6_py_im) < 1e-12
+    assert dc["t2"]["F_tri_series_x3_1e3_rel_err"] < 1e-10
 
     assert abs(dc["t3"]["LQT_max_eig_over_lam"] - 6.0) < 1e-13
     assert dc["t3"]["tu_integral_x7_rel_err"] < 1e-12
     assert abs(k3_max - dc["t3"]["k3_unitarity_bound_k4_1"]) / k3_max < 1e-4
+    assert abs(u2["k3_max_at_k4_eq_pos_k4_max"] - dc["t3"]["u2_k3_max_at_pos_k4max"]) < 1e-5
+    assert abs(u2["k3_max_at_k4_eq_neg30"] - dc["t3"]["u2_k3_max_at_neg30"]) < 1e-5
 
     assert dc["t4"]["IB_rel_err"] < 1e-12
+    assert abs(p13_k5["ttH"]["delta_sigma_eq26_pct"] - dc["t4"]["dgmp_ttH_k5_eq26_pct"]) < 1e-2
+    assert abs(p13_k5["ZH"]["delta_sigma_eq26_pct"] - dc["t4"]["dgmp_ZH_k5_eq26_pct"]) < 1e-2
     assert abs(log10_I - dc["t4"]["rge_2loop_log10_Lambda_I"]) < 1e-5
     lam_pl_py = float(d4["sm_rge_running"]["two_loop"]["lambda_at_MPl"])
     assert abs(lam_pl_py - dc["t4"]["rge_2loop_lambda_MPl"]) < 1e-10
@@ -217,6 +241,10 @@ def run_tamper_tests(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict,
     add("T24_audit_inject_verified", lambda x: x[5]["checked_by_calculation"][0].update({"verified": True}))
     add("T25_cpp_mismatch_v", lambda x: x[6]["t1"].update({"v_GeV": 246.0}))
     add("T26_cpp_mismatch_IB", lambda x: x[6]["t4"].update({"IB_rel_err": 1e-4}))
+    add("T27_wrong_Ftri_x3_4_35", lambda x: x[1]["finite_mt_form_factors"].update({"F_tri_x3_coeff": "4/35"}))
+    add("T28_wrong_DGMP_ttH_neg3p7", lambda x: x[3]["single_higgs_delta_ZH"]["process_dependent_shifts_k3_eq_5"]["prod_13TeV_mH_125GeV"]["ttH"].update({"delta_sigma_eq26_pct": -3.7}))
+    add("T29_wrong_U2_pos_k4max", lambda x: x[2]["hh_finite_s_unitarity"]["exact_2d_U2_vs_DLGS_Eq29"].update({"k3_max_at_k4_eq_pos_k4_max": 6.46}))
+    add("T30_wrong_O4_3to3_eig_10p5", lambda x: x[2]["chang_luty_inelastic"]["full_O4_20state_3to3"].update({"eigenvals": {"21/2": 3, "3": 7}}))
 
     rejected = 0
     for name, mut in cases:
@@ -228,7 +256,7 @@ def run_tamper_tests(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict,
             rejected += 1
         else:
             raise RuntimeError(f"TAMPER TEST FAILED TO REJECT: {name}")
-    assert rejected == len(cases) == 26
+    assert rejected == len(cases) == 30
     return rejected
 
 

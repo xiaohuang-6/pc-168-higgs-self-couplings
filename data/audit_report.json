@@ -45,7 +45,7 @@
       "rel_diff": 0.005949891157615393,
       "flag_threshold_rel": 0.03,
       "flagged": false,
-      "note": "Exact peak-s unitarity bound matches printed |k_3| <= 6.5 (6.0 for loop-corrected)."
+      "note": "Exact peak-s 1D slice (k4=1) matches printed |k_3| <= 6.5 (6.0 for loop-corrected); note new 2D U_2 analysis in T3 refutes DLGS's claim that Eq. (29) holds independently across all (k3, k4)."
     },
     {
       "id": "AUD-04",
@@ -56,7 +56,7 @@
       "rel_diff": 0.0019341505492307604,
       "flag_threshold_rel": 0.03,
       "flagged": false,
-      "note": "8 pi / (3 lambda_SM) matches printed |lambda_hhhh / lambda_hhhh^SM| <= 65."
+      "note": "8 pi / (3 lambda_SM) asymptotic 1D limit matches printed |lambda_hhhh / lambda_hhhh^SM| <= 65; see T3 exact 2D U_2 boundary for simultaneous (k3, k4) variation."
     },
     {
       "id": "AUD-05",

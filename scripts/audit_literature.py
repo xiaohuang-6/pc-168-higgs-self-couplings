@@ -68,7 +68,7 @@ def main() -> None:
             float(d3["hh_finite_s_unitarity"]["k3_bound_k4_eq_1_Re_a0_le_half"]),
             6.5,
             0.03,
-            "Exact peak-s unitarity bound matches printed |k_3| <= 6.5 (6.0 for loop-corrected).",
+            "Exact peak-s 1D slice (k4=1) matches printed |k_3| <= 6.5 (6.0 for loop-corrected); note new 2D U_2 analysis in T3 refutes DLGS's claim that Eq. (29) holds independently across all (k3, k4).",
         ),
         make_entry(
             "AUD-04",
@@ -77,7 +77,7 @@ def main() -> None:
             float(d3["lqt_and_high_energy"]["hh_to_hh_k4_high_energy_Re_a0_le_half"]["mid"]),
             65.0,
             0.03,
-            "8 pi / (3 lambda_SM) matches printed |lambda_hhhh / lambda_hhhh^SM| <= 65.",
+            "8 pi / (3 lambda_SM) asymptotic 1D limit matches printed |lambda_hhhh / lambda_hhhh^SM| <= 65; see T3 exact 2D U_2 boundary for simultaneous (k3, k4) variation.",
         ),
         make_entry(
             "AUD-05",

@@ -81,13 +81,43 @@ def prove_single_higgs_delta_ZH(inputs: dict) -> dict:
     #   where k_3 = 1 gives 0 exactly, and a universal multiplicative shift (k_i^2) in e.g. k_V or k_F
     #   shifts sigma_i by (k_i^2 - 1), creating a flat/broadened direction when (k_V, k_F, k_g, k_gamma) float!
     # Illustrate exact magnitude of single-Higgs k_3 shift (universal delta Z_H piece alone, since C_1^i are channel-dependent):
+    # Exact single-Higgs NLO EW formula from DGMP (arXiv:1607.04251) Eqs. (2.2), (2.4)-(2.8):
+    #   Z_H = 1 / (1 - k_3^2 * delta_Z_H)   [note delta_Z_H < 0 => 0 < Z_H < 1]
+    #   Sigma_NLO = Z_H * Sigma_LO * (1 + k_3 * C_1^i)
+    #   delta_Sigma = (Sigma_NLO - Sigma_NLO^SM) / Sigma_LO = Z_H - (1 + delta_Z_H) + (Z_H * k_3 - 1) * C_1^i
+    #               ~ (k_3 - 1) * C_1^i + (k_3^2 - 1) * C_2,   C_2 = delta_Z_H / (1 - k_3^2 * delta_Z_H).
+    # Process-dependent C_1^i from DGMP arXiv:1607.04251 Tables 1 (decays) and 2 (13 & 14 TeV production):
+    C1_prod_13TeV = {"ggF": 0.0066, "VBF": 0.0064, "WH": 0.0103, "ZH": 0.0119, "ttH": 0.0351}
+    C1_prod_14TeV = {"ggF": 0.0066, "VBF": 0.0064, "WH": 0.0103, "ZH": 0.0118, "ttH": 0.0347}
+    C1_decay_onshell = {"gamgam": 0.0049, "ZZ": 0.0083, "WW": 0.0073, "ff": 0.0, "gg": 0.0066}
+
+    def dgmp_shifts(c1_map: dict, k3_val: float, dZH_ref: float) -> dict:
+        ZH = 1.0 / (1.0 - (k3_val**2) * dZH_ref)
+        C2 = dZH_ref / (1.0 - (k3_val**2) * dZH_ref)
+        res = {}
+        for proc, c1 in c1_map.items():
+            eq26 = ZH - (1.0 + dZH_ref) + (ZH * k3_val - 1.0) * c1
+            eq27 = (k3_val - 1.0) * c1 + (k3_val**2 - 1.0) * C2
+            lin = (k3_val - 1.0) * c1 + (k3_val**2 - 1.0) * dZH_ref
+            res[proc] = {
+                "C1_pct": round(c1 * 100.0, 2),
+                "delta_sigma_eq26_pct": round(eq26 * 100.0, 3),
+                "delta_sigma_eq27_pct": round(eq27 * 100.0, 3),
+                "delta_sigma_linear_pct": round(lin * 100.0, 3),
+            }
+        return res
+
     dZH_val = float(dZH_a.mid())
+    dZH_125_val = float(dZH_125.mid())
     univ_shifts = {}
     for k3v in [-10, -5, -2, 0, 1, 2, 5, 10, 15]:
         univ_shifts[str(k3v)] = {
             "delta_sigma_over_sigma_universal_only": dZH_val * (k3v**2 - 1),
-            "note": "Universal wavefunction term only (symmetric in k3); channel-specific C1*(k3-1) vertex/box term breaks symmetry.",
+            "note": "Universal wavefunction term only (symmetric in k3); NOT the total rate shift — process-dependent C1*(k3-1) vertex/box terms break symmetry and dominate ttH/ZH/WH.",
         }
+    prod13_k3_5_125 = dgmp_shifts(C1_prod_13TeV, 5.0, dZH_125_val)
+    prod13_k3_5_pdg26 = dgmp_shifts(C1_prod_13TeV, 5.0, dZH_val)
+    decay_k3_5_125 = dgmp_shifts(C1_decay_onshell, 5.0, dZH_125_val)
 
     return {
         "IB_exact": "2*pi/(3*sqrt(3)) - 1",
@@ -95,12 +125,30 @@ def prove_single_higgs_delta_ZH(inputs: dict) -> dict:
         "delta_ZH_formula": "-(9 * G_F * m_H^2 / (16 * sqrt(2) * pi^2)) * (2*pi/(3*sqrt(3)) - 1)",
         "delta_ZH_PDG2026": arb_fmt(dZH_a, 12),
         "delta_ZH_at_mH_125GeV": arb_fmt(dZH_125, 12),
+        "dgmp_C1_tables_pct": {
+            "source": "arXiv:1607.04251v3 Tables 1 (decays) and 2 (production)",
+            "prod_13TeV": {k: round(v * 100.0, 2) for k, v in C1_prod_13TeV.items()},
+            "prod_14TeV": {k: round(v * 100.0, 2) for k, v in C1_prod_14TeV.items()},
+            "decay_onshell": {k: round(v * 100.0, 2) for k, v in C1_decay_onshell.items()},
+        },
+        "process_dependent_shifts_k3_eq_5": {
+            "prod_13TeV_mH_125GeV": prod13_k3_5_125,
+            "prod_13TeV_PDG2026": prod13_k3_5_pdg26,
+            "decay_onshell_mH_125GeV": decay_k3_5_125,
+        },
         "universal_rate_shifts_vs_k3": univ_shifts,
         "simultaneous_coupling_caveat": (
-            "At k_3 = 5, universal delta Z_H*(k_3^2 - 1) shifts all single-Higgs rates by only "
-            f"{dZH_val * 24 * 100:.2f}%, comparable to a {abs(dZH_val * 12) * 100:.2f}% shift in a coupling modifier "
-            "kappa_i (e.g. kappa_V, kappa_F, kappa_g). Thus 1D single-Higgs k_3 limits that fix all other k_i = 1 "
-            "are far tighter than profiled multi-coupling fits (matching the #11249 caveat)."
+            f"At k_3 = 5, the universal wavefunction term alone is delta Z_H*(k_3^2 - 1) = {dZH_val * 24 * 100:.2f}% "
+            f"(exact Z_H - (1+delta Z_H) = {((1/(1-25*dZH_val))-(1+dZH_val))*100:.2f}%), NOT the total shift of single-Higgs rates: "
+            "combining with the process-dependent C_1 terms of DGMP arXiv:1607.04251 Table 2 at 13 TeV (Eq. 2.6, m_H = 125 GeV) "
+            f"gives ttH {prod13_k3_5_125['ttH']['delta_sigma_eq26_pct']:+.2f}% (lin {prod13_k3_5_125['ttH']['delta_sigma_linear_pct']:+.2f}%), "
+            f"ZH {prod13_k3_5_125['ZH']['delta_sigma_eq26_pct']:+.2f}% (lin {prod13_k3_5_125['ZH']['delta_sigma_linear_pct']:+.2f}%), "
+            f"WH {prod13_k3_5_125['WH']['delta_sigma_eq26_pct']:+.2f}% (lin {prod13_k3_5_125['WH']['delta_sigma_linear_pct']:+.2f}%), "
+            f"ggF {prod13_k3_5_125['ggF']['delta_sigma_eq26_pct']:+.2f}% (lin {prod13_k3_5_125['ggF']['delta_sigma_linear_pct']:+.2f}%), "
+            f"and VBF {prod13_k3_5_125['VBF']['delta_sigma_eq26_pct']:+.2f}% (lin {prod13_k3_5_125['VBF']['delta_sigma_linear_pct']:+.2f}%). "
+            "The opposite-sign cancellation in ggF/VBF and O(10%) shift in ttH (vs ~+1% in ZH and ~+0.3% in WH) "
+            "explain why multi-channel single-Higgs measurements constrain kappa_3 — yet in profiled fits, floating "
+            "kappa_i modifiers still absorb part of the shift."
         ),
     }
 
