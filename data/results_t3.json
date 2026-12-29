@@ -90,9 +90,18 @@
     "k3_bound_dim6_pos_k4_locked": "7.342418401947",
     "k3_bound_dim6_neg_k4_locked": "-5.2486422002215",
     "exact_2d_U2_vs_DLGS_Eq29": {
+      "status": "reproduced_from_literature_with_explicit_envelope_and_tables",
+      "prior_sources": [
+        "arXiv:1803.04359 (Liu, Lyu, Ren & Zhu, PRD 98, 093004 (2018), Appendix A and Fig. 7; shift convention k3_LLRZ = k3 - 1, range ~[-9, 7] matches [-7.8470, +7.8470] in k3)",
+        "arXiv:2312.04646 (Stylianou & Weiglein, Eq. (4) and Fig. 1)"
+      ],
       "envelope_formula": "|k3| <= inf_{x>4} sqrt((k4_max + k4*beta(x)) / (3*beta(x)*h(x))), |k4| <= k4_max",
       "k4_max": 64.87407940132253,
       "k3_max_at_k4_eq_pos_k4_max": 7.847034822557554,
+      "k3_shift_LLRZ_range_at_pos_k4_max": [
+        -8.847,
+        6.847
+      ],
       "x_opt_at_k4_eq_pos_k4_max": 4.96531924186551,
       "pct_wider_than_Eq29_at_pos_k4_max": 21.45,
       "k3_max_at_k4_eq_neg30": 5.505480777215727,
@@ -170,7 +179,27 @@
           "sqrt_s_opt_GeV": 278.82713272456897
         }
       ],
-      "note": "Refutes the informal claim after arXiv:1704.02311 Eq. (29) that |k3|<=6.5 and |k4|<=65 hold independently when both vary simultaneously: k3_max(k4) increases strictly from 0 (at k4=-k4_max) through 6.4613 (at k4=1) to 7.8470 (at k4=+k4_max, +21.4%), while DLGS corners (6.461, -30) and (6.461, -60) violate |Re a0|<=1/2 (max |a0| = 0.635 and 0.782)."
+      "added_beyond_prior_work": "Explicit variational envelope formula, tabulated PDG 2026 values (incl. exact x->inf limit 0 at -k4_max and 7.8470 at +k4_max), area ratio 0.9588 vs arXiv:1704.02311 Eq. (29) rectangle, quantitative violation at Eq. (29) corners (6.461, -30/-60): max |a0| = 0.635 / 0.782, and dual-engine mpmath + portable ISO C++17 verification (T29).",
+      "note": "Reproduces the joint hh->hh unitarity region of arXiv:1803.04359 (Appendix A, Fig. 7; k3_LLRZ = k3 - 1, range ~[-9, 7] matching [-8.847, +6.847] around 1, i.e. |k3| <= 7.8470) and arXiv:2312.04646 (Eq. (4), Fig. 1), and quantifies why the informal independence claim after arXiv:1704.02311 Eq. (29) fails for k4 != 1."
+    },
+    "hh_2to2_violation_onsets_large_k4": {
+      "CMS_HHH_k3_1_k4_185": {
+        "k3": 1.0,
+        "k4": 185.0,
+        "x_viol": 4.588723248874234,
+        "sqrt_s_viol_GeV": 268.04,
+        "abs_a0_asymptotic": 1.4258,
+        "abs_a0_at_withdrawn_615p7_GeV": 1.2973
+      },
+      "HL_LHC_S3_k3_1_k4_99": {
+        "k3": 1.0,
+        "k4": 99.0,
+        "x_viol": 7.260055773646427,
+        "sqrt_s_viol_GeV": 337.16,
+        "abs_a0_asymptotic": 0.763,
+        "abs_a0_at_withdrawn_843p6_GeV": 0.7252
+      },
+      "note": "Direct tree-level hh->hh partial-wave unitarity |Re a_0|<=1/2 is already violated just above threshold for k4=185 and k4=99 (at sqrt(s_viol) shown above), and reaches |a_0| ~ 1.30 / 0.73 at the withdrawn revision-1 contact-only 3->3 estimates (615.7 / 843.6 GeV). Contact-only massless 3->3 scales are therefore withdrawn because two-quartic-vertex diagrams are non-negligible and 2->2 is already non-perturbative."
     },
     "note_k4_1_vs_dim6_asymmetry": "For k4 = 1, a_0(s) depends only on k3^2, giving a symmetric bound |k3| <= k3_max. Enforcing dim-6 SMEFT k4 = 6 k3 - 5 breaks the k3 -> -k3 symmetry because positive k4 cancels part of the negative -5 k3^2 s/t/u pole contribution at moderate s, while negative k4 reinforces it \u2014 producing an asymmetric allowed interval!"
   },
@@ -190,6 +219,7 @@
     ],
     "O4_3to3_max_eig_over_mH2dk_v4": "12",
     "pure_goldstone_3G_to_3G_check": {
+      "scope": "model-independent (depends only on delta_k3; insensitive to n >= 4 Higgs couplings)",
       "dim": 10,
       "eigenvals": {
         "21/2": 3,
@@ -207,18 +237,30 @@
         "lower": "13310.98958",
         "upper": "13310.98958"
       },
-      "matches_CL_Eq2_20_13p4_TeV": true
+      "matches_CL_Eq2_20_13p4_TeV": true,
+      "matches_ACCL_2009_11293_Eq2_7_14_TeV": true
     },
-    "full_O4_20state_3to3": {
+    "truncated_HdagH3_O4_20state_3to3": {
+      "scope": "TRUNCATED SM + (H^dag H)^3 potential ONLY (NOT model-independent; h-containing channels depend on n >= 4 couplings)",
       "dim": 20,
       "eigenvals": {
         "12": 4,
         "3": 16
       },
-      "tightening_factor_vs_3G_energy": 0.9354157936759293,
-      "tightening_pct_vs_3G_energy": -6.46
+      "E_max_GeV_at_dk_1": {
+        "mid": "12460.59339",
+        "rad": "10.9652",
+        "lower": "12449.62816",
+        "upper": "12471.55862"
+      },
+      "ratio_vs_3G_in_truncated_theory": 0.9354157936759293,
+      "pct_diff_vs_3G_in_truncated_theory": -6.46,
+      "crossover_dk3_3G_vs_hh_to_hhh": 6.05,
+      "crossover_dk3_O4_vs_hh_to_hhh": 6.92,
+      "comparison_with_2009_11293_sec2_3": "arXiv:2009.11293 Sec. 2.3 (Abu-Ajamieh, Chang, Chen & Luty, JHEP 06 (2021) 056) already studies the truncated SM + (H^dag H)^3 theory, finding V_L^6 dominates at small |dk3| and hh->hhh (E_max ~ 32 TeV / |dk3|, matching our 32.779 TeV / |dk3|) at larger |dk3|, with no significant shift beyond the model-independent ~13-14 TeV scale within the 1/2 <= |M_hat| <= 2 theory band. Explicit 20-state O(4) diagonalization gives eig=12 (12.461 TeV / |dk3|^{1/2}) strictly inside that truncated theory, shifting the crossover to hh->hhh from |dk3| = 6.05 to 6.92."
     },
-    "full_O4_10x35_2to4": {
+    "truncated_HdagH3_O4_10x35_2to4": {
+      "scope": "TRUNCATED SM + (H^dag H)^3 potential ONLY (NOT model-independent)",
       "shape": [
         10,
         35
@@ -231,7 +273,8 @@
         "upper": "14831.26625"
       }
     },
-    "smeft_V6_plus_V8_exact": {
+    "pure_contact_V8_4to4_benchmark": {
+      "scope": "pure 8-point contact term of (H^dag H)^4 ONLY (omits multi-quartic-vertex diagrams; valid only in perturbative 2->2 regime, NOT applied to k4=185 or 99)",
       "e6_tilde_exact_all_orders": "4*dk3 - dk4/2",
       "e8_tilde_exact_all_orders": "dk4/4 - 3*dk3/2",
       "O4_35state_4to4_eigenvals": {
@@ -247,101 +290,34 @@
         "lower": "6068.968864",
         "upper": "6074.313835"
       },
-      "E_44_O4_at_unit_d3_minus_d4_6_GeV": {
+      "E_44_O4_contact_at_unit_d3_minus_d4_6_GeV": {
         "mid": "4937.994755",
         "rad": "2.17350",
         "lower": "4935.821251",
         "upper": "4940.168259"
       },
-      "benchmarks": {
-        "CL_pure_dim6_d3_1": {
-          "dk3": 1.0,
-          "dk4": 6.0,
-          "e6_tilde": 1.0,
-          "e8_tilde": 0.0,
-          "max_abs_eig_O4_3to3": 12.0,
-          "E_max_3to3_GeV": 12460.6,
-          "E_max_4to4_GeV": null,
-          "E_max_3G_only_GeV": 13320.9,
-          "E_max_combined_GeV": 12460.6
-        },
-        "CL_mismatch_d3_1_d4_0": {
-          "dk3": 1.0,
-          "dk4": 0.0,
-          "e6_tilde": 4.0,
-          "e8_tilde": -1.5,
-          "max_abs_eig_O4_3to3": 149.3973,
-          "E_max_3to3_GeV": 3531.5,
-          "E_max_4to4_GeV": 4938.0,
-          "E_max_3G_only_GeV": 13320.9,
-          "E_max_combined_GeV": 3531.5
-        },
-        "Run2_HH_k3_6p1_k4_1": {
-          "dk3": 5.1,
-          "dk4": 0.0,
-          "e6_tilde": 20.4,
-          "e8_tilde": -7.65,
-          "max_abs_eig_O4_3to3": 761.9263,
-          "E_max_3to3_GeV": 1563.8,
-          "E_max_4to4_GeV": 3285.9,
-          "E_max_3G_only_GeV": 5898.6,
-          "E_max_combined_GeV": 1563.8
-        },
-        "Run2_HH_k3_6p1_dim6": {
-          "dk3": 5.1,
-          "dk4": 30.6,
-          "e6_tilde": 5.1,
-          "e8_tilde": 0.0,
-          "max_abs_eig_O4_3to3": 61.2,
-          "E_max_3to3_GeV": 5517.6,
-          "E_max_4to4_GeV": null,
-          "E_max_3G_only_GeV": 5898.6,
-          "E_max_combined_GeV": 5517.6
-        },
-        "CMS_HHH_k3_1_k4_185": {
-          "dk3": 0.0,
-          "dk4": 184.0,
-          "e6_tilde": -92.0,
-          "e8_tilde": 46.0,
-          "max_abs_eig_O4_3to3": 4915.6289,
-          "E_max_3to3_GeV": 615.7,
-          "E_max_4to4_GeV": 2098.4,
-          "E_max_3G_only_GeV": null,
-          "E_max_combined_GeV": 615.7
-        },
-        "HL_LHC_S3_k3_1_k4_99": {
-          "dk3": 0.0,
-          "dk4": 98.0,
-          "e6_tilde": -49.0,
-          "e8_tilde": 24.5,
-          "max_abs_eig_O4_3to3": 2618.1067,
-          "E_max_3to3_GeV": 843.6,
-          "E_max_4to4_GeV": 2456.3,
-          "E_max_3G_only_GeV": null,
-          "E_max_combined_GeV": 843.6
-        }
-      }
+      "withdrawn_revision1_contact_only_3to3_scales": "Revision-1 contact-only 3->3 scales (615.7 GeV at k4=185, 843.6 GeV at k4=99, 3.532 TeV at (1,0), and 1.564 TeV at (5.1,0)) are WITHDRAWN: they kept only the 6-point contact term in massless phase space, omitting two-quartic-vertex diagrams, and for k4=185 / 99 the 2->2 hh->hh amplitude already violates |Re a_0|<=1/2 at 268.04 / 337.16 GeV (reaching |a_0| ~ 1.30 / 0.73 at 615.7 / 843.6 GeV)."
     },
     "E_max_GeV_at_dk_1": {
-      "hh_to_hhh_2to3": {
+      "hh_to_hhh_2to3_truncated_HdagH3": {
         "mid": "32778.58536",
         "rad": "57.7322",
         "lower": "32720.85312",
         "upper": "32836.31760"
       },
-      "hhh_to_hhh_3to3_pure_h": {
+      "hhh_to_hhh_3to3_pure_h_truncated_HdagH3": {
         "mid": "15761.54247",
         "rad": "13.8700",
         "lower": "15747.67244",
         "upper": "15775.41249"
       },
-      "hh_to_hhhh_2to4_pure_h": {
+      "hh_to_hhhh_2to4_pure_h_truncated_HdagH3": {
         "mid": "22290.20432",
         "rad": "19.6332",
         "lower": "22270.57108",
         "upper": "22309.83755"
       },
-      "O4_singlet_3to3_optimal": {
+      "O4_singlet_3to3_truncated_HdagH3": {
         "mid": "12460.59339",
         "rad": "10.9652",
         "lower": "12449.62816",
@@ -349,6 +325,6 @@
       }
     },
     "scaling_law": "E_max(dk) = E_max(1) / |dk|^(1/2) for 3->3 and 2->4, and / |dk| for 2->3",
-    "note_vs_chang_luty_1902_05556": "Completing Chang & Luty's pure-Goldstone 10-state 3G->3G (I=1, eig=21/2, 13.32 TeV with PDG 2026 inputs; 13.4 TeV in arXiv:1902.05556v2 Eq. 2.20) to the full 20-state O(4) (h, pi_1, pi_2, pi_3) multiplet raises the max eigenvalue from 21/2 to 12 (mult 4), tightening E_max by sqrt(7/8) (-6.46%) to 12.461 +/- 0.011 TeV / |dk3|^(1/2). Extending to exact all-orders V6+V8 (including the v^2 piece of V8 in 3->3 and the 35-state O(4) 4->4 matrix) bounds CMS Run 2 HHH (k3=1, k4=185) and HL-LHC S3 (k4=99) at ~TeV new-physics scales even though pure-Goldstone pi^6 vanishes identically at dk3=0."
+    "note_vs_chang_luty_1902_05556": "Pure-Goldstone 10-state 3G->3G (I=1, eig=21/2, 13.321 TeV with PDG 2026 inputs; 13.4 TeV in arXiv:1902.05556v2 Eq. (2.20); ~14 TeV in arXiv:2009.11293 Eq. (2.7)) is the model-independent bound because it does not depend on unmeasured n >= 4 Higgs couplings. The 20-state O(4) value 12.461 TeV does NOT tighten that model-independent bound: it assumes the potential terminates at (H^dag H)^3 (the truncated theory already analyzed in arXiv:2009.11293 Sec. 2.3)."
   }
 }

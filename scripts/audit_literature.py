@@ -68,7 +68,7 @@ def main() -> None:
             float(d3["hh_finite_s_unitarity"]["k3_bound_k4_eq_1_Re_a0_le_half"]),
             6.5,
             0.03,
-            "Exact peak-s 1D slice (k4=1) matches printed |k_3| <= 6.5 (6.0 for loop-corrected); note new 2D U_2 analysis in T3 refutes DLGS's claim that Eq. (29) holds independently across all (k3, k4).",
+            "Exact peak-s 1D slice (k4=1) matches printed |k_3| <= 6.5 (6.0 for loop-corrected); joint 2D hh->hh region reproduces arXiv:1803.04359 (Appendix A, Fig. 7) and arXiv:2312.04646 (Eq. (4), Fig. 1).",
         ),
         make_entry(
             "AUD-04",
@@ -77,7 +77,7 @@ def main() -> None:
             float(d3["lqt_and_high_energy"]["hh_to_hh_k4_high_energy_Re_a0_le_half"]["mid"]),
             65.0,
             0.03,
-            "8 pi / (3 lambda_SM) asymptotic 1D limit matches printed |lambda_hhhh / lambda_hhhh^SM| <= 65; see T3 exact 2D U_2 boundary for simultaneous (k3, k4) variation.",
+            "8 pi / (3 lambda_SM) asymptotic 1D limit matches printed |lambda_hhhh / lambda_hhhh^SM| <= 65; joint 2D hh->hh region reproduces arXiv:1803.04359 and arXiv:2312.04646.",
         ),
         make_entry(
             "AUD-05",
@@ -195,9 +195,11 @@ def main() -> None:
         {"id": "MAN-21", "source": "arXiv:2612.11206v1 (7 Dec 2026)", "note": "Post-card-date NLO QCD HH polynomial parameterizations in HEFT and SMEFT."},
         {"id": "MAN-22", "source": "arXiv:2611.40356v1 (30 Nov 2026)", "note": "Post-card-date full EW corrections to gg->HH in HEFT."},
         {"id": "MAN-23", "source": "arXiv:2611.33105v1 (24 Nov 2026)", "note": "Triple-Higgs gg->3h LO polynomial in (dk3, dk4, kt, k2t, k3t) and top-Higgs unitarity."},
-        {"id": "MAN-24", "source": "arXiv:2312.04646v3 (Stylianou & Weiglein)", "note": "HL-LHC and future-collider triple-Higgs (k3, k4) GNN constraints."},
+        {"id": "MAN-24", "source": "arXiv:2312.04646v3 (Stylianou & Weiglein)", "note": "HL-LHC/future triple-Higgs (k3, k4) GNN constraints; Eq. (4) and Fig. 1 plot the joint hh->hh unitarity region reproduced in T3."},
         {"id": "MAN-25", "source": "arXiv:2209.00666", "note": "Charting Higgs self-coupling boundaries (SMEFT/HEFT/UV models)."},
         {"id": "MAN-26", "source": "arXiv:1910.00012v4 (Di Micco et al.)", "note": "Classic LHC/future collider Higgs boson potential review."},
+        {"id": "MAN-27", "source": "arXiv:1803.04359 (Liu, Lyu, Ren & Zhu, PRD 98, 093004 (2018))", "note": "Appendix A and Fig. 7 derive the joint hh->hh unitarity region (shift convention k3_LLRZ = k3 - 1, range ~[-9, 7] matches [-7.8470, +7.8470] in k3)."},
+        {"id": "MAN-28", "source": "arXiv:2009.11293 (Abu-Ajamieh, Chang, Chen & Luty, JHEP 06 (2021) 056)", "note": "Sec. 2.1 model-independent ~14 TeV / |dk3|^{1/2} (3G->3G only); Sec. 2.3 studies the truncated SM + (H^dag H)^3 theory (hh->hhh ~32 TeV / |dk3|)."},
     ]
 
     report = {

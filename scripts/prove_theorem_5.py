@@ -204,7 +204,7 @@ def analyze_hl_lhc_and_combinations(pb: dict) -> dict:
     k3_unit = float(t3["hh_finite_s_unitarity"]["k3_bound_k4_eq_1_Re_a0_le_half"])
     k4_unit = float(t3["lqt_and_high_energy"]["hh_to_hh_k4_high_energy_Re_a0_le_half"]["mid"])
     u2_t3 = t3["hh_finite_s_unitarity"]["exact_2d_U2_vs_DLGS_Eq29"]
-    v68_t3 = t3["chang_luty_inelastic"]["smeft_V6_plus_V8_exact"]["benchmarks"]
+    onsets_t3 = t3["hh_finite_s_unitarity"]["hh_2to2_violation_onsets_large_k4"]
     cms_hhh = pb["hhh_limits_95CL"][1]
     ac_hh = pb["hh_limits_95CL"][0]
 
@@ -235,8 +235,10 @@ def analyze_hl_lhc_and_combinations(pb: dict) -> dict:
             "k4_HL_LHC_exp_over_unitarity": round(max(abs(cms_hhh["hl_lhc_s3_k4_exp_95"][0]), abs(cms_hhh["hl_lhc_s3_k4_exp_95"][1])) / k4_unit, 3),
             "u2_k3_max_at_pos_k4_max": round(float(u2_t3["k3_max_at_k4_eq_pos_k4_max"]), 4),
             "u2_area_ratio_vs_DLGS_rect": u2_t3["area_ratio_U2_over_rect"],
-            "E_max_SMEFT_V6V8_CMS_HHH_k4_185_GeV": v68_t3["CMS_HHH_k3_1_k4_185"]["E_max_combined_GeV"],
-            "E_max_SMEFT_V6V8_HL_LHC_S3_k4_99_GeV": v68_t3["HL_LHC_S3_k3_1_k4_99"]["E_max_combined_GeV"],
+            "hh_2to2_onset_CMS_HHH_k4_185_GeV": onsets_t3["CMS_HHH_k3_1_k4_185"]["sqrt_s_viol_GeV"],
+            "hh_2to2_abs_a0_at_615p7_k4_185": onsets_t3["CMS_HHH_k3_1_k4_185"]["abs_a0_at_withdrawn_615p7_GeV"],
+            "hh_2to2_onset_HL_LHC_S3_k4_99_GeV": onsets_t3["HL_LHC_S3_k3_1_k4_99"]["sqrt_s_viol_GeV"],
+            "hh_2to2_abs_a0_at_843p6_k4_99": onsets_t3["HL_LHC_S3_k3_1_k4_99"]["abs_a0_at_withdrawn_843p6_GeV"],
         },
     }
 

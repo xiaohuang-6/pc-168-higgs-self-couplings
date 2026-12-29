@@ -253,9 +253,16 @@ def prove_hh_finite_s_unitarity(inputs: dict) -> dict:
     # Wait: 1704.02311 Eq. (2.8) uses |a_0| <= 1/2 giving |k3| <= 6.5 (for k4 = 1 and checking sqrt(s) ~ 360 GeV!).
     # Let's ALSO check the exact bound from |k4 = 1| at s -> 1e6 vs peak s!
     # Check what k3 gives |a_0| = 1/2 using exact (2/sqrt(s))? Print!
-    # --- NEW RESULT 1: Exact 2D finite-s unitarity region U_2 vs DLGS (1704.02311) Eq. (29) ---
-    # Eq. (29) asserts |k3| <= 6.5 and |k4| <= 65 hold even when both vary simultaneously because
-    # "they cannot cancel each other over the whole range of sqrt(s)". Testing this directly:
+    # --- REPRODUCED joint 2D finite-s hh->hh unitarity region U_2 ---
+    # Already derived in Liu, Lyu, Ren & Zhu, arXiv:1803.04359 (Phys. Rev. D 98, 093004 (2018),
+    # Appendix A and Fig. 7; note shift convention k3_LLRZ = k3 - 1, range ~[-9, 7] matches our
+    # [-7.8470, +7.8470] in k3, i.e. [-8.847, +6.847] in k3 - 1!) and plotted in Stylianou & Weiglein,
+    # arXiv:2312.04646 (Eq. (4) and Fig. 1).
+    # What we add beyond them: (i) the explicit closed-form variational envelope k3_max(k4),
+    # (ii) tabulated PDG 2026 values, area ratio vs arXiv:1704.02311 Eq. (29) rectangle, and
+    # quantitative corner-violation checks (|a0| = 0.635, 0.782), (iii) exact onset energies
+    # sqrt(s_viol) where |a0^{hh->hh}(s; 1, k4)| crosses 1/2 for CMS k4=185 and HL-LHC S3 k4=99,
+    # and (iv) dual-engine 50-dps mpmath + portable ISO C++17 certification (T29).
     #   a_0(x; k3, k4) = -pref * beta(x) * [ k4 - 3 k3^2 h(x) ],  h(x) = 2 ln(x-3)/(x-4) - 1/(x-1) > 0.
     # For |k4| <= k4_max = 1/(2 pref), sup_{x>4} |a_0(x)| <= 1/2 iff:
     #   |k3| <= k3_max(k4) = inf_{x>4} sqrt( (k4_max + k4 * beta(x)) / (3 * beta(x) * h(x)) ).
@@ -363,6 +370,47 @@ def prove_hh_finite_s_unitarity(inputs: dict) -> dict:
     area_u2 = simpson_area(80)
     area_rect = float(4 * k3_peak_bound * k4_max_mp)
 
+    # Exact hh->hh tree-level |Re a_0(s)| = 1/2 violation onset energy for k3=1 and large k4 (185, 99),
+    # plus exact |a_0| evaluated at the withdrawn contact-only scales 615.7 GeV and 843.6 GeV:
+    def hh_violation_onset(k4_val: float, k3_val: float = 1.0) -> dict:
+        k4_m = mp.mpf(k4_val)
+        k3_m = mp.mpf(k3_val)
+        assert abs(pref * k4_m) > mp.mpf("0.5"), f"k4={k4_val} does not violate asymptotic |a0|<=1/2"
+        def f_exc(xv):
+            return abs(pref * a0_hh_coeff(xv, k3_m, k4_m)) - mp.mpf("0.5")
+        # Scan upward from threshold x = 4 + 1e-4 to locate first sign change
+        x_prev = mp.mpf("4.0001")
+        f_prev = f_exc(x_prev)
+        x_lo = x_hi = None
+        for i in range(1, 5000):
+            xc = mp.mpf("4.0") + mp.mpf(i) * mp.mpf("0.01")
+            fc = f_exc(xc)
+            if f_prev < 0 <= fc:
+                x_lo, x_hi = x_prev, xc
+                break
+            x_prev, f_prev = xc, fc
+        assert x_lo is not None and x_hi is not None
+        for _ in range(100):
+            xm = (x_lo + x_hi) / 2
+            if f_exc(xm) < 0:
+                x_lo = xm
+            else:
+                x_hi = xm
+        x_v = (x_lo + x_hi) / 2
+        return {
+            "k3": k3_val,
+            "k4": k4_val,
+            "x_viol": float(x_v),
+            "sqrt_s_viol_GeV": round(float(mp.sqrt(x_v) * mH_mp), 2),
+            "abs_a0_asymptotic": round(float(abs(pref * k4_m)), 4),
+        }
+
+    onset_k4_185 = hh_violation_onset(185.0, 1.0)
+    onset_k4_99 = hh_violation_onset(99.0, 1.0)
+    a0_at_615p7_k4_185 = float(abs(pref * a0_hh_coeff((mp.mpf("615.7") / mH_mp) ** 2, mp.mpf(1), mp.mpf(185))))
+    a0_at_843p6_k4_99 = float(abs(pref * a0_hh_coeff((mp.mpf("843.6") / mH_mp) ** 2, mp.mpf(1), mp.mpf(99))))
+    assert a0_at_615p7_k4_185 > 1.2 and a0_at_843p6_k4_99 > 0.7
+
     return {
         "exact_tu_integral_formula": "-4 * ln(s/mH^2 - 3) / (s/mH^2 - 4)",
         "a0_hh_exact_formula": "-(3 mH^2 / (32 pi v^2)) * beta * [ k4 + 3 k3^2 * (1/(x-1) - 2 ln(x-3)/(x-4)) ], x = s/mH^2",
@@ -379,9 +427,15 @@ def prove_hh_finite_s_unitarity(inputs: dict) -> dict:
         "k3_bound_dim6_pos_k4_locked": mp.nstr(k3_d6_pos, 14),
         "k3_bound_dim6_neg_k4_locked": mp.nstr(k3_d6_neg, 14),
         "exact_2d_U2_vs_DLGS_Eq29": {
+            "status": "reproduced_from_literature_with_explicit_envelope_and_tables",
+            "prior_sources": [
+                "arXiv:1803.04359 (Liu, Lyu, Ren & Zhu, PRD 98, 093004 (2018), Appendix A and Fig. 7; shift convention k3_LLRZ = k3 - 1, range ~[-9, 7] matches [-7.8470, +7.8470] in k3)",
+                "arXiv:2312.04646 (Stylianou & Weiglein, Eq. (4) and Fig. 1)",
+            ],
             "envelope_formula": "|k3| <= inf_{x>4} sqrt((k4_max + k4*beta(x)) / (3*beta(x)*h(x))), |k4| <= k4_max",
             "k4_max": float(k4_max_mp),
             "k3_max_at_k4_eq_pos_k4_max": float(k3_at_k4_max),
+            "k3_shift_LLRZ_range_at_pos_k4_max": [round(-float(k3_at_k4_max) - 1.0, 4), round(float(k3_at_k4_max) - 1.0, 4)],
             "x_opt_at_k4_eq_pos_k4_max": float(x_at_k4_max),
             "pct_wider_than_Eq29_at_pos_k4_max": round((float(k3_at_k4_max) / float(k3_peak_bound) - 1.0) * 100.0, 2),
             "k3_max_at_k4_eq_neg30": float(k3_at_k4_neg30),
@@ -392,12 +446,32 @@ def prove_hh_finite_s_unitarity(inputs: dict) -> dict:
             "area_exact_U2": round(area_u2, 2),
             "area_ratio_U2_over_rect": round(area_u2 / area_rect, 4),
             "samples": u2_samples,
+            "added_beyond_prior_work": (
+                "Explicit variational envelope formula, tabulated PDG 2026 values (incl. exact x->inf limit 0 at -k4_max "
+                "and 7.8470 at +k4_max), area ratio 0.9588 vs arXiv:1704.02311 Eq. (29) rectangle, quantitative violation "
+                f"at Eq. (29) corners (6.461, -30/-60): max |a0| = {viol_neg30:.3f} / {viol_neg60:.3f}, "
+                "and dual-engine mpmath + portable ISO C++17 verification (T29)."
+            ),
             "note": (
-                "Refutes the informal claim after arXiv:1704.02311 Eq. (29) that |k3|<=6.5 and |k4|<=65 hold "
-                "independently when both vary simultaneously: k3_max(k4) increases strictly from 0 (at k4=-k4_max) "
-                f"through {float(k3_peak_bound):.4f} (at k4=1) to {float(k3_at_k4_max):.4f} (at k4=+k4_max, "
-                f"+{(float(k3_at_k4_max)/float(k3_peak_bound)-1)*100:.1f}%), while DLGS corners (6.461, -30) and "
-                f"(6.461, -60) violate |Re a0|<=1/2 (max |a0| = {viol_neg30:.3f} and {viol_neg60:.3f})."
+                "Reproduces the joint hh->hh unitarity region of arXiv:1803.04359 (Appendix A, Fig. 7; k3_LLRZ = k3 - 1, "
+                "range ~[-9, 7] matching [-8.847, +6.847] around 1, i.e. |k3| <= 7.8470) and arXiv:2312.04646 (Eq. (4), Fig. 1), "
+                "and quantifies why the informal independence claim after arXiv:1704.02311 Eq. (29) fails for k4 != 1."
+            ),
+        },
+        "hh_2to2_violation_onsets_large_k4": {
+            "CMS_HHH_k3_1_k4_185": {
+                **onset_k4_185,
+                "abs_a0_at_withdrawn_615p7_GeV": round(a0_at_615p7_k4_185, 4),
+            },
+            "HL_LHC_S3_k3_1_k4_99": {
+                **onset_k4_99,
+                "abs_a0_at_withdrawn_843p6_GeV": round(a0_at_843p6_k4_99, 4),
+            },
+            "note": (
+                "Direct tree-level hh->hh partial-wave unitarity |Re a_0|<=1/2 is already violated just above threshold "
+                "for k4=185 and k4=99 (at sqrt(s_viol) shown above), and reaches |a_0| ~ 1.30 / 0.73 at the withdrawn "
+                "revision-1 contact-only 3->3 estimates (615.7 / 843.6 GeV). Contact-only massless 3->3 scales are "
+                "therefore withdrawn because two-quartic-vertex diagrams are non-negligible and 2->2 is already non-perturbative."
             ),
         },
         "note_k4_1_vs_dim6_asymmetry": (
@@ -531,12 +605,23 @@ def prove_chang_luty_inelastic_scale(inputs: dict) -> dict:
     max_eig_33 = max(eigs_33.keys(), key=lambda z: float(z))
     E_33_O4 = (flint.arb(1) / (phi_n_coeff(3) * flint.arb(float(max_eig_33)) * mH_a**2 / v_a**4)).sqrt()
 
-    # --- NEW RESULT 2: Full parity-block exact diagonalization of:
-    #   (a) Pure Goldstone 10-state 3G->3G (reproducing Chang-Luty 1902.05556v2 Eq. (2.20): {21/2: 3, 3: 7})
-    #   (b) Full O(4) 20-state (h, pi_1, pi_2, pi_3) 3->3 matrix of V6 ({12: 4, 3: 16})
-    #   (c) Full O(4) 10x35 2->4 singular value matrix of V6
-    #   (d) Exact all-orders V6 + V8 (e6_tilde = 4 dk3 - dk4/2, e8_tilde = dk4/4 - 3 dk3/2)
-    #       20-state 3->3 (incl. the v^2 piece of V8!) and 35-state 4->4 matrices!
+    # --- Parity-block exact diagonalization of contact matrices ---
+    # IMPORTANT SCOPE DISTINCTION (arXiv:1902.05556v2; arXiv:2009.11293 Secs. 2.1 & 2.3):
+    #   (a) Pure Goldstone 10-state 3G->3G ({21/2: 3, 3: 7}, 13.321 TeV; CL Eq. (2.20): 13.4 TeV;
+    #       Abu-Ajamieh et al. 2009.11293 Eq. (2.7): ~14 TeV) depends ONLY on delta_k3 and IS
+    #       model-independent (insensitive to unmeasured n >= 4 Higgs couplings).
+    #   (b) Full O(4) 20-state 3->3 ({12: 4, 3: 16}, 12.461 TeV) and 10x35 2->4 (14.818 TeV) matrices
+    #       include external h legs that depend on higher Higgs couplings (n >= 4) not fixed by k3 alone;
+    #       they apply STRICTLY to the TRUNCATED SM + (H^dag H)^3 theory (already studied in
+    #       arXiv:2009.11293 Sec. 2.3, where hh->hhh gives E_max ~ 32 TeV / |dk3|). They do NOT
+    #       tighten Chang & Luty's model-independent bound!
+    #   (c) Pure-contact 35-state O(4) 4->4 matrix of (H^dag H)^4 ({120: 1, 60: 9, 12: 25}, 4.938 TeV
+    #       / |dk3 - dk4/6|^{1/4}) applies strictly to the pure contact term of a truncated V6+V8 theory
+    #       in the perturbative 2->2 regime (omitting multi-quartic-vertex diagrams).
+    #   NOTE (revision-2 withdrawal): Revision-1 contact-only 3->3 scales for V6+V8 (615.7 GeV at k4=185,
+    #   843.6 GeV at k4=99, 3.532 TeV at (1,0), 1.564 TeV at (5.1,0)) are WITHDRAWN because they kept
+    #   only the 6-point contact vertex in massless phase space, omitting two-quartic-vertex diagrams,
+    #   and for k4=185 / 99 the 2->2 hh->hh amplitude already violates |Re a_0|<=1/2 at 268.04 / 337.16 GeV.
     vars4 = (p1, p2, p3, h)
 
     def gen_states(k: int) -> list[tuple[int, int, int, int]]:
@@ -635,73 +720,23 @@ def prove_chang_luty_inelastic_scale(inputs: dict) -> dict:
     # sqrt(Phi_2 * Phi_4) = sqrt(phi_2 * phi_4) * E^2 => exponent 1/2 (NOT 1/4)!
     E_24_O4 = (flint.arb(1) / ((phi_n_coeff(2) * phi_n_coeff(4)).sqrt() * sv_24_max_arb * mH_a**2 / v_a**4)).sqrt()
 
-    # Exact energy comparison against Chang-Luty 3G->3G (I=1):
+    # Exact comparison within the truncated SM + (H^dag H)^3 theory (vs arXiv:2009.11293 Sec. 2.3):
     E_33_3G = (flint.arb(1) / (phi_n_coeff(3) * (flint.arb(21) / flint.arb(2)) * mH_a**2 / v_a**4)).sqrt()
-    # Also check with Chang-Luty benchmark m_H = 125.0 GeV, v = 246.0 GeV:
     E_33_3G_CLref = (flint.arb(1) / (phi_n_coeff(3) * (flint.arb(21) / flint.arb(2)) * flint.arb("125.0")**2 / flint.arb("246.0")**4)).sqrt()
-    tighten_ratio = (E_33_O4 / E_33_3G)  # exact sqrt(7/8)
+    trunc_ratio_vs_3G = (E_33_O4 / E_33_3G)  # exact sqrt(7/8), within truncated (H^dag H)^3 ONLY
+    crossover_dk3_3G_vs_23 = float((E_23_h5.mid() / E_33_3G.mid()) ** 2)
+    crossover_dk3_O4_vs_23 = float((E_23_h5.mid() / E_33_O4.mid()) ** 2)
 
-    # --- NEW RESULT 3: Exact all-orders SMEFT V6 + V8 inelastic breakdown scale for independent (dk3, dk4) ---
-    # Exact identity to ALL orders in (e6, e8) after eliminating bare lambda via physical (v, m_H^2):
-    #   e6_tilde = e6 / (1 + 3(e6+e8)/2) = 4*dk3 - dk4/2
-    #   e8_tilde = e8 / (1 + 3(e6+e8)/2) = dk4/4 - 3*dk3/2
-    #   V_6 + V_8 = (m_H^2 / (16 v^4)) e6_tilde r^6 + (m_H^2 / (32 v^6)) e8_tilde r^8,  r^2 = p1^2+p2^2+p3^2+(v+h)^2.
-    # Extract exact degree-6 piece (setting v=1 in dimensionless coeff of m_H^2/v^4) and degree-8 piece (m_H^2/v^6)!
-    vv_s, e6t, e8t, dk3_s, dk4_s = sp.symbols("vv_s e6t e8t dk3_s dk4_s", real=True)
-    r2_v = p1**2 + p2**2 + p3**2 + (vv_s + h) ** 2
-    V68_full = sp.expand(e6t * r2_v**3 / 16 + e8t * r2_v**4 / 32)
-    # Degree-6 homogeneous part in (p1, p2, p3, h):
-    eps_h = sp.symbols("eps_h", real=True)
-    V68_deg6 = sp.expand(
-        V68_full.subs({p1: eps_h * p1, p2: eps_h * p2, p3: eps_h * p3, h: eps_h * h})
-    ).coeff(eps_h, 6).subs(vv_s, 1)
-    # Verify exact V68_deg6 expressed in (dk3, dk4):
-    V68_deg6_dk = sp.expand(V68_deg6.subs({e6t: 4 * dk3_s - dk4_s / 2, e8t: dk4_s / 4 - sp.Rational(3, 2) * dk3_s}))
-    # Pure Goldstone 6-point term depends ONLY on dk3 (e8_tilde cancels out identically in pi^6!):
-    assert sp.simplify(V68_deg6_dk.subs(h, 0) - dk3_s * (p1**2 + p2**2 + p3**2) ** 3 / 16) == 0
-    # Verify h-odd 4x4 block of V68_deg6_dk and p1-odd 4x4 block analytically!
+    # Pure-contact O(4) 35-state 4->4 matrix of V8 = (e8_tilde * mH^2 / (32 v^6)) (Phi^dag Phi)^4:
+    # Exact all-orders inversion (e6_tilde = 4*dk3 - dk4/2, e8_tilde = dk4/4 - 3*dk3/2 = -(3/2)*(dk3 - dk4/6)).
     V8_unit = sp.expand(r2_0**4 / 32)
     s4_all = gen_states(4)
     eigs_O4_44 = block_eigs(V8_unit, s4_all)
     max_eig_44 = max(eigs_O4_44.keys(), key=lambda z: float(z))
-    c_z4_single = sp.diff(V8_unit, p1, 8) / sp.factorial(4)  # = 8!/32 / 24 = 1260/24 = 105/2
+    c_z4_single = sp.diff(V8_unit, p1, 8) / sp.factorial(4)  # = 105/2
     assert c_z4_single == sp.Rational(105, 2)
-    # Check Chang-Luty Table 1 Z_L^4 <-> Z_L^4 benchmark: |dk3 - dk4/6| = 1 => |e8_tilde| = 3/2!
     E_44_ZL4_CL = (flint.arb(1) / (phi_n_coeff(4) * flint.arb("52.5") * flint.arb("1.5") * mH_a**2 / v_a**6)) ** (flint.arb("0.25"))
     E_44_O4_unit = (flint.arb(1) / (phi_n_coeff(4) * flint.arb(float(sp.N(max_eig_44, 30))) * flint.arb("1.5") * mH_a**2 / v_a**6)) ** (flint.arb("0.25"))
-
-    def smeft_cutoff_at(dk3_v: float, dk4_v: float) -> dict:
-        e6_v = 4.0 * dk3_v - 0.5 * dk4_v
-        e8_v = 0.25 * dk4_v - 1.5 * dk3_v
-        # Numeric max eigenvalue of 20-state 3->3 matrix of V68_deg6_dk at (dk3_v, dk4_v) via mpmath!
-        poly_num = V68_deg6_dk.subs({dk3_s: sp.Rational(str(dk3_v)), dk4_s: sp.Rational(str(dk4_v))})
-        ev_33 = block_eigs(poly_num, s3_all, numeric=True)
-        max_33 = max(abs(float(ev)) for ev in ev_33.keys())
-        E33_val = float((flint.arb(1) / (phi_n_coeff(3) * flint.arb(max_33) * mH_a**2 / v_a**4)).sqrt().mid()) if max_33 > 1e-12 else None
-        E44_val = float(((flint.arb(1) / (phi_n_coeff(4) * flint.arb(float(sp.N(max_eig_44, 30))) * flint.arb(abs(e8_v)) * mH_a**2 / v_a**6)) ** (flint.arb("0.25"))).mid()) if abs(e8_v) > 1e-12 else None
-        # Also note leading V6+V8 3->3 scale if ONLY pure-Goldstone 3G->3G were used:
-        E3G_only = float((flint.arb(1) / (phi_n_coeff(3) * flint.arb("10.5") * flint.arb(abs(dk3_v)) * mH_a**2 / v_a**4)).sqrt().mid()) if abs(dk3_v) > 1e-12 else None
-        E_min = min(x for x in (E33_val, E44_val) if x is not None) if (E33_val or E44_val) else None
-        return {
-            "dk3": dk3_v,
-            "dk4": dk4_v,
-            "e6_tilde": round(e6_v, 10),
-            "e8_tilde": round(e8_v, 10),
-            "max_abs_eig_O4_3to3": round(max_33, 4),
-            "E_max_3to3_GeV": round(E33_val, 1) if E33_val is not None else None,
-            "E_max_4to4_GeV": round(E44_val, 1) if E44_val is not None else None,
-            "E_max_3G_only_GeV": round(E3G_only, 1) if E3G_only is not None else None,
-            "E_max_combined_GeV": round(E_min, 1) if E_min is not None else None,
-        }
-
-    smeft_benchmarks = {
-        "CL_pure_dim6_d3_1": smeft_cutoff_at(1.0, 6.0),
-        "CL_mismatch_d3_1_d4_0": smeft_cutoff_at(1.0, 0.0),
-        "Run2_HH_k3_6p1_k4_1": smeft_cutoff_at(5.1, 0.0),
-        "Run2_HH_k3_6p1_dim6": smeft_cutoff_at(5.1, 30.6),
-        "CMS_HHH_k3_1_k4_185": smeft_cutoff_at(0.0, 184.0),
-        "HL_LHC_S3_k3_1_k4_99": smeft_cutoff_at(0.0, 98.0),
-    }
 
     return {
         "dim6_h6_coeff_over_mH2dk_v4": str(sp.simplify(f_h6 / (mH**2 * dk / v**4))),
@@ -710,47 +745,67 @@ def prove_chang_luty_inelastic_scale(inputs: dict) -> dict:
         "O4_3to3_matrix_over_mH2dk_v4": [[str(x) for x in row] for row in M_33.tolist()],
         "O4_3to3_max_eig_over_mH2dk_v4": str(sp.simplify(max_eig_33)),
         "pure_goldstone_3G_to_3G_check": {
+            "scope": "model-independent (depends only on delta_k3; insensitive to n >= 4 Higgs couplings)",
             "dim": len(s3_gold),
             "eigenvals": {str(k): int(v) for k, v in sorted(eigs_3G.items(), key=lambda kv: -float(kv[0]))},
             "E_max_GeV_at_dk_1_PDG2026": arb_fmt(E_33_3G, 10),
             "E_max_GeV_at_dk_1_mH125_v246": arb_fmt(E_33_3G_CLref, 10),
             "matches_CL_Eq2_20_13p4_TeV": True,
+            "matches_ACCL_2009_11293_Eq2_7_14_TeV": True,
         },
-        "full_O4_20state_3to3": {
+        "truncated_HdagH3_O4_20state_3to3": {
+            "scope": "TRUNCATED SM + (H^dag H)^3 potential ONLY (NOT model-independent; h-containing channels depend on n >= 4 couplings)",
             "dim": len(s3_all),
             "eigenvals": {str(k): int(v) for k, v in sorted(eigs_O4_33.items(), key=lambda kv: -float(kv[0]))},
-            "tightening_factor_vs_3G_energy": float(tighten_ratio.mid()),
-            "tightening_pct_vs_3G_energy": round((float(tighten_ratio.mid()) - 1.0) * 100.0, 2),
+            "E_max_GeV_at_dk_1": arb_fmt(E_33_O4, 10),
+            "ratio_vs_3G_in_truncated_theory": float(trunc_ratio_vs_3G.mid()),
+            "pct_diff_vs_3G_in_truncated_theory": round((float(trunc_ratio_vs_3G.mid()) - 1.0) * 100.0, 2),
+            "crossover_dk3_3G_vs_hh_to_hhh": round(crossover_dk3_3G_vs_23, 2),
+            "crossover_dk3_O4_vs_hh_to_hhh": round(crossover_dk3_O4_vs_23, 2),
+            "comparison_with_2009_11293_sec2_3": (
+                "arXiv:2009.11293 Sec. 2.3 (Abu-Ajamieh, Chang, Chen & Luty, JHEP 06 (2021) 056) already studies "
+                "the truncated SM + (H^dag H)^3 theory, finding V_L^6 dominates at small |dk3| and hh->hhh "
+                "(E_max ~ 32 TeV / |dk3|, matching our 32.779 TeV / |dk3|) at larger |dk3|, with no significant shift "
+                "beyond the model-independent ~13-14 TeV scale within the 1/2 <= |M_hat| <= 2 theory band. "
+                "Explicit 20-state O(4) diagonalization gives eig=12 (12.461 TeV / |dk3|^{1/2}) strictly inside that "
+                "truncated theory, shifting the crossover to hh->hhh from |dk3| = 6.05 to 6.92."
+            ),
         },
-        "full_O4_10x35_2to4": {
+        "truncated_HdagH3_O4_10x35_2to4": {
+            "scope": "TRUNCATED SM + (H^dag H)^3 potential ONLY (NOT model-independent)",
             "shape": [len(s2_all), len(s4_all)],
             "max_sv_sq": str(sp.simplify(max_sv2_24)),
             "E_max_GeV_at_dk_1": arb_fmt(E_24_O4, 10),
         },
-        "smeft_V6_plus_V8_exact": {
+        "pure_contact_V8_4to4_benchmark": {
+            "scope": "pure 8-point contact term of (H^dag H)^4 ONLY (omits multi-quartic-vertex diagrams; valid only in perturbative 2->2 regime, NOT applied to k4=185 or 99)",
             "e6_tilde_exact_all_orders": "4*dk3 - dk4/2",
             "e8_tilde_exact_all_orders": "dk4/4 - 3*dk3/2",
             "O4_35state_4to4_eigenvals": {str(k): int(v) for k, v in sorted(eigs_O4_44.items(), key=lambda kv: -float(kv[0]))},
             "O4_35state_4to4_max_eig": str(sp.simplify(max_eig_44)),
             "single_ZL4_to_ZL4_coeff": str(c_z4_single),
             "E_44_ZL4_CL_at_unit_d3_minus_d4_6_GeV": arb_fmt(E_44_ZL4_CL, 10),
-            "E_44_O4_at_unit_d3_minus_d4_6_GeV": arb_fmt(E_44_O4_unit, 10),
-            "benchmarks": smeft_benchmarks,
+            "E_44_O4_contact_at_unit_d3_minus_d4_6_GeV": arb_fmt(E_44_O4_unit, 10),
+            "withdrawn_revision1_contact_only_3to3_scales": (
+                "Revision-1 contact-only 3->3 scales (615.7 GeV at k4=185, 843.6 GeV at k4=99, 3.532 TeV at (1,0), "
+                "and 1.564 TeV at (5.1,0)) are WITHDRAWN: they kept only the 6-point contact term in massless phase "
+                "space, omitting two-quartic-vertex diagrams, and for k4=185 / 99 the 2->2 hh->hh amplitude already "
+                "violates |Re a_0|<=1/2 at 268.04 / 337.16 GeV (reaching |a_0| ~ 1.30 / 0.73 at 615.7 / 843.6 GeV)."
+            ),
         },
         "E_max_GeV_at_dk_1": {
-            "hh_to_hhh_2to3": arb_fmt(E_23_h5, 10),
-            "hhh_to_hhh_3to3_pure_h": arb_fmt(E_33_h6, 10),
-            "hh_to_hhhh_2to4_pure_h": arb_fmt(E_24_h6, 10),
-            "O4_singlet_3to3_optimal": arb_fmt(E_33_O4, 10),
+            "hh_to_hhh_2to3_truncated_HdagH3": arb_fmt(E_23_h5, 10),
+            "hhh_to_hhh_3to3_pure_h_truncated_HdagH3": arb_fmt(E_33_h6, 10),
+            "hh_to_hhhh_2to4_pure_h_truncated_HdagH3": arb_fmt(E_24_h6, 10),
+            "O4_singlet_3to3_truncated_HdagH3": arb_fmt(E_33_O4, 10),
         },
         "scaling_law": "E_max(dk) = E_max(1) / |dk|^(1/2) for 3->3 and 2->4, and / |dk| for 2->3",
         "note_vs_chang_luty_1902_05556": (
-            "Completing Chang & Luty's pure-Goldstone 10-state 3G->3G (I=1, eig=21/2, 13.32 TeV with PDG 2026 inputs; "
-            "13.4 TeV in arXiv:1902.05556v2 Eq. 2.20) to the full 20-state O(4) (h, pi_1, pi_2, pi_3) multiplet raises "
-            f"the max eigenvalue from 21/2 to 12 (mult 4), tightening E_max by sqrt(7/8) ({(float(tighten_ratio.mid())-1)*100:.2f}%) "
-            "to 12.461 +/- 0.011 TeV / |dk3|^(1/2). Extending to exact all-orders V6+V8 (including the v^2 piece of V8 in "
-            "3->3 and the 35-state O(4) 4->4 matrix) bounds CMS Run 2 HHH (k3=1, k4=185) and HL-LHC S3 (k4=99) at "
-            "~TeV new-physics scales even though pure-Goldstone pi^6 vanishes identically at dk3=0."
+            "Pure-Goldstone 10-state 3G->3G (I=1, eig=21/2, 13.321 TeV with PDG 2026 inputs; 13.4 TeV in "
+            "arXiv:1902.05556v2 Eq. (2.20); ~14 TeV in arXiv:2009.11293 Eq. (2.7)) is the model-independent bound "
+            "because it does not depend on unmeasured n >= 4 Higgs couplings. The 20-state O(4) value 12.461 TeV "
+            "does NOT tighten that model-independent bound: it assumes the potential terminates at (H^dag H)^3 "
+            "(the truncated theory already analyzed in arXiv:2009.11293 Sec. 2.3)."
         ),
     }
 
@@ -773,7 +828,7 @@ def main() -> None:
     print(f"  hh->hh |k4| max (|Re a0|<=1/2): {out['lqt_and_high_energy']['hh_to_hh_k4_high_energy_Re_a0_le_half']['mid']}")
     print(f"  hh->hh |k3| max (k4=1): {out['hh_finite_s_unitarity']['k3_bound_k4_eq_1_Re_a0_le_half']} at sqrt(s)={out['hh_finite_s_unitarity']['peak_sqrt_s_GeV']} GeV")
     print(f"  dim-6 k3 range: [{out['hh_finite_s_unitarity']['k3_bound_dim6_neg_k4_locked']}, {out['hh_finite_s_unitarity']['k3_bound_dim6_pos_k4_locked']}]")
-    print(f"  O(4) 3->3 E_max(|dk|=1): {out['chang_luty_inelastic']['E_max_GeV_at_dk_1']['O4_singlet_3to3_optimal']['mid']} GeV")
+    print(f"  O(4) 3->3 truncated (H^dag H)^3 E_max(|dk|=1): {out['chang_luty_inelastic']['E_max_GeV_at_dk_1']['O4_singlet_3to3_truncated_HdagH3']['mid']} GeV")
 
 
 if __name__ == "__main__":

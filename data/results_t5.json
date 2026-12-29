@@ -157,8 +157,10 @@
       "k4_HL_LHC_exp_over_unitarity": 1.526,
       "u2_k3_max_at_pos_k4_max": 7.847,
       "u2_area_ratio_vs_DLGS_rect": 0.9588,
-      "E_max_SMEFT_V6V8_CMS_HHH_k4_185_GeV": 615.7,
-      "E_max_SMEFT_V6V8_HL_LHC_S3_k4_99_GeV": 843.6
+      "hh_2to2_onset_CMS_HHH_k4_185_GeV": 268.04,
+      "hh_2to2_abs_a0_at_615p7_k4_185": 1.2973,
+      "hh_2to2_onset_HL_LHC_S3_k4_99_GeV": 337.16,
+      "hh_2to2_abs_a0_at_843p6_k4_99": 0.7252
     }
   }
 }

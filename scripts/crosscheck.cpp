@@ -342,6 +342,10 @@ int main(int argc, char** argv) {
     const ld u2_k3_at_pos_k4max = k3_max_u2(k4_max_half);
     const ld u2_k3_at_neg30 = k3_max_u2(-30.0L);
 
+    // Direct 2->2 hh->hh |a0| at withdrawn rev1 contact-only scales (615.7 GeV @ k4=185, 843.6 GeV @ k4=99)
+    const ld a0_615p7_k4_185 = std::fabs(a0_hh((615.7L / mH) * (615.7L / mH), 1.0L, 185.0L, pref));
+    const ld a0_843p6_k4_99 = std::fabs(a0_hh((843.6L / mH) * (843.6L / mH), 1.0L, 99.0L, pref));
+
     // --- T4: 64-pt GL check of I_B and delta_Z_H, Coleman-Weinberg, 2-loop RGE RK4 ---
     ld IB_gl = 0.0L;
     for (int i = 0; i < 64; ++i) {
@@ -424,7 +428,9 @@ int main(int argc, char** argv) {
     out << "    \"peak_x_star\": " << best_x << ",\n";
     out << "    \"k3_unitarity_bound_k4_1\": " << k3_unitarity_bound << ",\n";
     out << "    \"u2_k3_max_at_pos_k4max\": " << u2_k3_at_pos_k4max << ",\n";
-    out << "    \"u2_k3_max_at_neg30\": " << u2_k3_at_neg30 << "\n";
+    out << "    \"u2_k3_max_at_neg30\": " << u2_k3_at_neg30 << ",\n";
+    out << "    \"abs_a0_hh_615p7_k4_185\": " << a0_615p7_k4_185 << ",\n";
+    out << "    \"abs_a0_hh_843p6_k4_99\": " << a0_843p6_k4_99 << "\n";
     out << "  },\n";
     out << "  \"t4\": {\n";
     out << "    \"IB_gl\": " << IB_gl << ",\n";

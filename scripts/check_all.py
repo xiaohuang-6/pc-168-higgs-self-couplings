@@ -4,7 +4,7 @@
 
 Supports:
   - default: validate committed data/*.json, re-verify ISO C++17 crosscheck binary
-    (compiled with -std=c++17 -O2 -Wall -Wextra -Werror), run 30 adversarial
+    (compiled with -std=c++17 -O2 -Wall -Wextra -Werror), run 31 adversarial
     tamper tests (math/physics + audit + manifest SHA-256), check PYC_COUNT=0,
     and verify manifest.json SHA-256 digests.
   - --recompute: rerun T1-T5, audit_literature.py, and C++17 crosscheck.cpp
@@ -92,19 +92,25 @@ def validate_data(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc
     assert 700.0 < mH_lqt < 725.0
     assert 60.0 < k4_max < 70.0
     assert 6.0 < k3_max < 7.0
-    e_o4 = float(d3["chang_luty_inelastic"]["E_max_GeV_at_dk_1"]["O4_singlet_3to3_optimal"]["mid"])
+    e_o4 = float(d3["chang_luty_inelastic"]["E_max_GeV_at_dk_1"]["O4_singlet_3to3_truncated_HdagH3"]["mid"])
     assert 5000.0 < e_o4 < 30000.0
     u2 = d3["hh_finite_s_unitarity"]["exact_2d_U2_vs_DLGS_Eq29"]
+    assert u2["status"] == "reproduced_from_literature_with_explicit_envelope_and_tables"
+    assert any("1803.04359" in s for s in u2["prior_sources"])
+    assert any("2312.04646" in s for s in u2["prior_sources"])
     assert u2["k3_max_at_k4_eq_pos_k4_max"] > 7.5
     assert u2["k3_max_at_k4_eq_neg30"] < 6.0
     assert u2["max_abs_a0_at_Eq29_corner_k4_neg30"] > 0.5
+    onsets = d3["hh_finite_s_unitarity"]["hh_2to2_violation_onsets_large_k4"]
+    assert onsets["CMS_HHH_k3_1_k4_185"]["abs_a0_at_withdrawn_615p7_GeV"] > 1.2
+    assert onsets["HL_LHC_S3_k3_1_k4_99"]["abs_a0_at_withdrawn_843p6_GeV"] > 0.7
     assert d3["chang_luty_inelastic"]["pure_goldstone_3G_to_3G_check"]["eigenvals"] == {"21/2": 3, "3": 7}
-    assert d3["chang_luty_inelastic"]["full_O4_20state_3to3"]["eigenvals"] == {"12": 4, "3": 16}
-    e_24_o4 = float(d3["chang_luty_inelastic"]["full_O4_10x35_2to4"]["E_max_GeV_at_dk_1"]["mid"])
+    assert d3["chang_luty_inelastic"]["truncated_HdagH3_O4_20state_3to3"]["eigenvals"] == {"12": 4, "3": 16}
+    assert "TRUNCATED" in d3["chang_luty_inelastic"]["truncated_HdagH3_O4_20state_3to3"]["scope"]
+    e_24_o4 = float(d3["chang_luty_inelastic"]["truncated_HdagH3_O4_10x35_2to4"]["E_max_GeV_at_dk_1"]["mid"])
     assert 10000.0 < e_24_o4 < 30000.0
     assert u2["samples"][0]["k3_max_exact"] == 0.0
-    assert d3["chang_luty_inelastic"]["smeft_V6_plus_V8_exact"]["benchmarks"]["Run2_HH_k3_6p1_dim6"]["E_max_4to4_GeV"] is None
-    assert d3["chang_luty_inelastic"]["smeft_V6_plus_V8_exact"]["benchmarks"]["CMS_HHH_k3_1_k4_185"]["E_max_combined_GeV"] < 4000.0
+    assert "WITHDRAWN" in d3["chang_luty_inelastic"]["pure_contact_V8_4to4_benchmark"]["withdrawn_revision1_contact_only_3to3_scales"]
 
     # --- T4 ---
     dZH_125 = float(d4["single_higgs_delta_ZH"]["delta_ZH_at_mH_125GeV"]["mid"])
@@ -174,6 +180,8 @@ def validate_data(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc
     assert abs(k3_max - dc["t3"]["k3_unitarity_bound_k4_1"]) / k3_max < 1e-4
     assert abs(u2["k3_max_at_k4_eq_pos_k4_max"] - dc["t3"]["u2_k3_max_at_pos_k4max"]) < 1e-5
     assert abs(u2["k3_max_at_k4_eq_neg30"] - dc["t3"]["u2_k3_max_at_neg30"]) < 1e-5
+    assert abs(onsets["CMS_HHH_k3_1_k4_185"]["abs_a0_at_withdrawn_615p7_GeV"] - dc["t3"]["abs_a0_hh_615p7_k4_185"]) < 1e-3
+    assert abs(onsets["HL_LHC_S3_k3_1_k4_99"]["abs_a0_at_withdrawn_843p6_GeV"] - dc["t3"]["abs_a0_hh_843p6_k4_99"]) < 1e-3
 
     assert dc["t4"]["IB_rel_err"] < 1e-12
     assert abs(p13_k5["ttH"]["delta_sigma_eq26_pct"] - dc["t4"]["dgmp_ttH_k5_eq26_pct"]) < 1e-2
@@ -244,7 +252,8 @@ def run_tamper_tests(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict,
     add("T27_wrong_Ftri_x3_4_35", lambda x: x[1]["finite_mt_form_factors"].update({"F_tri_x3_coeff": "4/35"}))
     add("T28_wrong_DGMP_ttH_neg3p7", lambda x: x[3]["single_higgs_delta_ZH"]["process_dependent_shifts_k3_eq_5"]["prod_13TeV_mH_125GeV"]["ttH"].update({"delta_sigma_eq26_pct": -3.7}))
     add("T29_wrong_U2_pos_k4max", lambda x: x[2]["hh_finite_s_unitarity"]["exact_2d_U2_vs_DLGS_Eq29"].update({"k3_max_at_k4_eq_pos_k4_max": 6.46}))
-    add("T30_wrong_O4_3to3_eig_10p5", lambda x: x[2]["chang_luty_inelastic"]["full_O4_20state_3to3"].update({"eigenvals": {"21/2": 3, "3": 7}}))
+    add("T30_wrong_O4_3to3_eig_10p5", lambda x: x[2]["chang_luty_inelastic"]["truncated_HdagH3_O4_20state_3to3"].update({"eigenvals": {"21/2": 3, "3": 7}}))
+    add("T31_wrong_hh_a0_615p7", lambda x: x[2]["hh_finite_s_unitarity"]["hh_2to2_violation_onsets_large_k4"]["CMS_HHH_k3_1_k4_185"].update({"abs_a0_at_withdrawn_615p7_GeV": 0.4}))
 
     rejected = 0
     for name, mut in cases:
@@ -256,7 +265,7 @@ def run_tamper_tests(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict,
             rejected += 1
         else:
             raise RuntimeError(f"TAMPER TEST FAILED TO REJECT: {name}")
-    assert rejected == len(cases) == 30
+    assert rejected == len(cases) == 31
     return rejected
 
 
